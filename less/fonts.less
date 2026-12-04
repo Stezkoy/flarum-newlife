@@ -1,12 +1,17 @@
 // Nunito is bundled with the theme so the forum keeps its voice without a
 // third-party font request. The paths are relative to the compiled forum.css
-// in /assets, which resolves to /assets/extensions/stezkoy-newlife-theme/.
+// in /assets. New packages publish under stezkoy-newlife; the second URL keeps
+// installations created before the package rename working.
+@nl-font-new: 'extensions/stezkoy-newlife/fonts/nunito';
+@nl-font-old: 'extensions/stezkoy-newlife-theme/fonts/nunito';
+
 @font-face {
   font-family: 'Nunito';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('extensions/stezkoy-newlife-theme/fonts/nunito/nunito-cyrillic-400-normal.woff2') format('woff2');
+  src: url('@{nl-font-new}/nunito-cyrillic-400-normal.woff2') format('woff2'),
+    url('@{nl-font-old}/nunito-cyrillic-400-normal.woff2') format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
@@ -15,7 +20,8 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('extensions/stezkoy-newlife-theme/fonts/nunito/nunito-latin-400-normal.woff2') format('woff2');
+  src: url('@{nl-font-new}/nunito-latin-400-normal.woff2') format('woff2'),
+    url('@{nl-font-old}/nunito-latin-400-normal.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -25,7 +31,8 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('extensions/stezkoy-newlife-theme/fonts/nunito/nunito-cyrillic-600-normal.woff2') format('woff2');
+  src: url('@{nl-font-new}/nunito-cyrillic-600-normal.woff2') format('woff2'),
+    url('@{nl-font-old}/nunito-cyrillic-600-normal.woff2') format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
@@ -34,7 +41,8 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('extensions/stezkoy-newlife-theme/fonts/nunito/nunito-latin-600-normal.woff2') format('woff2');
+  src: url('@{nl-font-new}/nunito-latin-600-normal.woff2') format('woff2'),
+    url('@{nl-font-old}/nunito-latin-600-normal.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -44,7 +52,8 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('extensions/stezkoy-newlife-theme/fonts/nunito/nunito-cyrillic-700-normal.woff2') format('woff2');
+  src: url('@{nl-font-new}/nunito-cyrillic-700-normal.woff2') format('woff2'),
+    url('@{nl-font-old}/nunito-cyrillic-700-normal.woff2') format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
@@ -53,7 +62,8 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('extensions/stezkoy-newlife-theme/fonts/nunito/nunito-latin-700-normal.woff2') format('woff2');
+  src: url('@{nl-font-new}/nunito-latin-700-normal.woff2') format('woff2'),
+    url('@{nl-font-old}/nunito-latin-700-normal.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -63,7 +73,8 @@
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url('extensions/stezkoy-newlife-theme/fonts/nunito/nunito-cyrillic-800-normal.woff2') format('woff2');
+  src: url('@{nl-font-new}/nunito-cyrillic-800-normal.woff2') format('woff2'),
+    url('@{nl-font-old}/nunito-cyrillic-800-normal.woff2') format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
@@ -72,7 +83,8 @@
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url('extensions/stezkoy-newlife-theme/fonts/nunito/nunito-latin-800-normal.woff2') format('woff2');
+  src: url('@{nl-font-new}/nunito-latin-800-normal.woff2') format('woff2'),
+    url('@{nl-font-old}/nunito-latin-800-normal.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }

@@ -3,10 +3,13 @@ import AppearancePage from 'flarum/admin/components/AppearancePage';
 import { extend } from 'flarum/common/extend';
 import FooterLinksEditor from './components/FooterLinksEditor';
 
-const EXTENSION = 'stezkoy-newlife-theme';
+const EXTENSION_IDS = ['stezkoy-newlife', 'stezkoy-newlife-theme'];
 const PREFIX = 'stezkoy-newlife-theme.admin.settings';
 
 const t = (key: string) => app.translator.trans(`${PREFIX}.${key}`, {}, true);
+
+const extensionId = (): string =>
+  EXTENSION_IDS.find((id) => (app.data as any).extensions?.[id]) ?? EXTENSION_IDS[0];
 
 const colorSetting = (
   setting: string,
@@ -57,7 +60,7 @@ app.initializers.add('stezkoy-newlife-theme', () => {
     );
   });
 
-  const registry = app.registry.for(EXTENSION);
+  const registry = app.registry.for(extensionId());
 
   registry.registerTab({ id: 'colors', label: t('tab_colors'), icon: 'fas fa-palette' }, 30);
   registry.registerTab({ id: 'layout', label: t('tab_layout'), icon: 'fas fa-columns' }, 20);
