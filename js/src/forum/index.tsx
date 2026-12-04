@@ -734,6 +734,30 @@ app.initializers.add('stezkoy-newlife-theme', () => {
     true
   );
 
+  // The fixed content window keeps its 8px scrollbar gutter, but the thumb is
+  // transparent until the user scrolls. A short idle delay makes it recede
+  // again without shifting the content when it reappears.
+  let contentScrollbarTimer: number | null = null;
+
+  document.addEventListener(
+    'scroll',
+    (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement) || !target.classList.contains('App-content')) return;
+
+      target.classList.add('is-scrollbar-active');
+
+      if (contentScrollbarTimer !== null) window.clearTimeout(contentScrollbarTimer);
+      contentScrollbarTimer = window.setTimeout(() => {
+        contentScrollbarTimer = null;
+        document.querySelectorAll<HTMLElement>('.App-content.is-scrollbar-active').forEach((element) => {
+          element.classList.remove('is-scrollbar-active');
+        });
+      }, 1200);
+    },
+    { passive: true, capture: true }
+  );
+
   // On phones the document scrolls and core updates stream.index, but the
   // scrubber text is only repainted on a redraw. Repaint once the reader
   // stops so the header index does not stay on "1".
