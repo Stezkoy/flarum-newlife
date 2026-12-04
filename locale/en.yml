@@ -1,0 +1,115 @@
+stezkoy-newlife-theme:
+  forum:
+    discussions: Discussions
+    all_discussions: All discussions
+    tags: Tags
+    scroll_to_top: Scroll to top
+    scroll_to_bottom: Scroll to bottom
+  admin:
+    appearance:
+      colors_help: "Forum colours are managed by the NewLife theme: Extensions → NewLife → Colors. The fields below are disabled."
+    settings:
+      tab_colors: Colors
+      tab_layout: Layout
+      tab_components: Components
+
+      section_accent_label: Accent
+      section_accent_help: "The main colour for buttons, links, active items and tag icons."
+      section_light_label: Light theme
+      section_light_help: "Shell background, cards, text and borders in the light scheme."
+      section_dark_label: Dark theme
+      section_dark_help: "The same surfaces and text for the dark scheme."
+      section_contrast_label: Contrast theme
+      section_contrast_help: "Secondary text in high-contrast modes: darker on light backgrounds and brighter on dark ones."
+      section_shell_label: Shell
+      section_shell_help: "Left and right sidebar widths and the maximum content width."
+      section_spacing_label: Spacing
+      section_spacing_help: "Content side padding, right and left sidebar inner padding and the gap to the tag tiles."
+      section_radius_label: Corners
+      section_radius_help: "Corner radius for cards, the content window and controls."
+      section_shadow_label: Shadows
+      section_shadow_help: "Shadow strength for cards and the content window."
+      section_footer_label: Footer
+      section_footer_help: "Links in the site's bottom bar. Rows appear in the same order as the links."
+      section_hero_label: Discussion hero
+      section_hero_help: "Decoration for the discussion page header."
+
+      accent_label: NewLife accent colour
+      accent_help: "Used for buttons, links and theme accents. Flarum's system colours on the Appearance page are hidden because the palette is managed here."
+
+      light_bg_label: Shell background
+      light_bg_help: "The main background around the content window."
+      light_bg_deep_label: Deep background
+      light_bg_deep_help: "Background for the header, footer and utility surfaces."
+      light_surface_label: Card surface
+      light_surface_help: "Background for discussion cards, the content window and menus."
+      light_surface2_label: Raised surface
+      light_surface2_help: "Background for buttons, tags and secondary elements."
+      light_text_label: Main text
+      light_text_help: "Headings and body text on light backgrounds."
+      light_muted_label: Secondary text
+      light_muted_help: "Captions, statistics and inactive elements."
+      light_border_label: Borders
+      light_border_help: "Borders for cards, buttons and fields."
+
+      dark_bg_label: Shell background
+      dark_bg_help: "The main background around the content window."
+      dark_bg_deep_label: Deep background
+      dark_bg_deep_help: "Background for the header, footer and utility surfaces."
+      dark_surface_label: Card surface
+      dark_surface_help: "Background for discussion cards, the content window and menus."
+      dark_surface2_label: Raised surface
+      dark_surface2_help: "Background for buttons, tags and secondary elements."
+      dark_text_label: Main text
+      dark_text_help: "Headings and body text on dark backgrounds."
+      dark_muted_label: Secondary text
+      dark_muted_help: "Captions, statistics and inactive elements."
+      dark_border_label: Borders
+      dark_border_help: "Borders for cards, buttons and fields."
+
+      hc_light_label: Secondary text on light
+      hc_light_help: "Caption and utility text in the light contrast theme. It should be noticeably darker than usual."
+      hc_dark_label: Secondary text on dark
+      hc_dark_help: "Caption and utility text in the dark contrast theme. It should be noticeably brighter than usual."
+
+      sidebar_width_label: Right sidebar width
+      sidebar_width_help: "Between 240 and 420 pixels. Defaults to 300px. Applies after saving and reloading the forum."
+      left_sidebar_width_label: Left sidebar width
+      left_sidebar_width_help: "Between 180 and 360 pixels. Defaults to 240px. Applies after saving and reloading the forum."
+      content_padding_label: Content side padding
+      content_padding_help: "Between 15 and 60 pixels. Defaults to 24px."
+      sidebar_padding_label: Right sidebar inner padding
+      sidebar_padding_help: "Between 8 and 32 pixels. Defaults to 16px."
+      left_sidebar_padding_label: Left sidebar inner padding
+      left_sidebar_padding_help: "Between 0 and 32 pixels. Defaults to 16px."
+      content_max_label: Maximum content width
+      content_max_help: "Between 900 and 1600 pixels. Defaults to 1100px."
+      tag_gap_label: Tag tile spacing
+      tag_gap_help: "Pixels between the toolbar and the tag grid. Defaults to 20px."
+      radius_label: Corner radius
+      radius_help: "Between 0 and 40 pixels. Small and large corners are derived from this value."
+
+      shadow_label: Shadow style
+      shadow_help: "Shadows for cards and the content window. No shadows makes the interface flat."
+      shadow_none: No shadows
+      shadow_soft: Soft
+      shadow_strong: Strong
+
+      footer_copyright_label: Footer copyright
+      footer_copyright_help: "Text on the left side of the footer. Leave it empty to hide the copyright."
+      footer_links_label: Footer links
+      footer_links_help: "Add, edit and remove links. Relative URLs such as /tags stay inside the forum; external links open in a new tab."
+      footer_links_add: Add link
+      footer_links_name_placeholder: Label
+      footer_links_url_placeholder: "/tags or https://example.com"
+      footer_links_remove: Remove link
+      footer_links_empty: "No links yet - the footer will show only the copyright."
+      footer_links_default_discussions: All discussions
+      footer_links_default_tags: Tags
+      footer_scroll_buttons_label: Scroll buttons
+      footer_scroll_buttons_help: "Show up and down arrow buttons after the footer links. They scroll the page smoothly to the top or bottom."
+
+      hero_svg_enabled_label: Show SVG decoration
+      hero_svg_enabled_help: "Decorative SVG in the discussion header. It does not affect text or links."
+      hero_svg_label: Discussion hero SVG
+      hero_svg_help: "Paste a complete SVG. The NewLife decoration is filled in by default; clear the field or turn the switch above off to remove it."

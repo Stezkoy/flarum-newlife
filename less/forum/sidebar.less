@@ -1,0 +1,402 @@
+// ── Sidebar ──────────────────────────────────────────────────────────────────
+// The core sidebar is a plain nav. NewLife turns it into a stack of cards.
+
+.Page-sidebar {
+  color: var(--nl-text);
+}
+
+.IndexPage-nav.sideNav,
+.DiscussionPage-nav,
+.UserPage-nav,
+.TagsPage-nav {
+  padding: 16px;
+  border: 1px solid var(--nl-border);
+  border-radius: var(--nl-radius-lg);
+  background: var(--nl-surface);
+  box-shadow: var(--nl-shadow-sm);
+}
+
+.IndexPage-nav.sideNav > ul,
+.DiscussionPage-nav > ul,
+.UserPage-nav > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.IndexPage-nav.sideNav > ul > li,
+.DiscussionPage-nav > ul > li {
+  margin-bottom: 8px;
+}
+
+.IndexPage-nav.sideNav > ul > li:last-child,
+.DiscussionPage-nav > ul > li:last-child {
+  margin-bottom: 0;
+}
+
+// Primary action
+.IndexPage-nav .item-newDiscussion .Button,
+.IndexPage-nav .IndexPage-newDiscussion,
+.DiscussionPage-nav .item-controls .Button,
+.DiscussionPage-nav .item-controls .SplitDropdown,
+.DiscussionPage-nav .item-controls .SplitDropdown-button,
+.DiscussionPage-nav .item-controls .Dropdown-toggle {
+  width: 100%;
+}
+
+.IndexPage-nav .item-newDiscussion .Button,
+.IndexPage-nav .IndexPage-newDiscussion {
+  height: 44px;
+  border-radius: var(--nl-radius-sm);
+  background: var(--nl-accent);
+  color: var(--nl-accent-contrast);
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: none;
+}
+
+.IndexPage-nav .item-newDiscussion .Button:hover,
+.IndexPage-nav .IndexPage-newDiscussion:hover {
+  background: var(--nl-accent-strong);
+}
+
+// Navigation list
+@media @expand-side-nav {
+  .IndexPage-nav.sideNav .Dropdown--select .Dropdown-menu {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .IndexPage-nav.sideNav .Dropdown--select .Dropdown-menu > li {
+    margin: 2px 0;
+  }
+
+  .IndexPage-nav.sideNav .Dropdown--select .Dropdown-menu > li > a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: var(--nl-radius-sm);
+    color: var(--nl-muted);
+    font-size: 13px;
+    font-weight: 700;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .IndexPage-nav.sideNav .Dropdown--select .Dropdown-menu > li > a:hover {
+    background: var(--nl-surface-2);
+    color: var(--nl-link);
+  }
+
+  .IndexPage-nav.sideNav .Dropdown--select .Dropdown-menu > li.active > a {
+    background: var(--nl-accent-soft);
+    color: var(--nl-accent-strong);
+  }
+
+  .IndexPage-nav.sideNav .Dropdown--select .Dropdown-menu > li > a .Button-icon {
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 26px;
+    color: var(--nl-muted);
+    font-size: 12px;
+  }
+
+  .IndexPage-nav.sideNav .Dropdown--select .Dropdown-menu > li.active > a .Button-icon {
+    color: var(--nl-accent-strong);
+  }
+
+  .IndexPage-nav.sideNav .Dropdown--select .Dropdown-menu > li > a .Button-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+// Discussion controls
+.DiscussionPage-nav .item-controls .SplitDropdown,
+.DiscussionPage-nav .item-controls .ButtonGroup {
+  display: flex;
+  width: 100%;
+}
+
+.DiscussionPage-nav .item-controls .SplitDropdown-button,
+.DiscussionPage-nav .item-controls .Button--primary {
+  height: 44px;
+  border-radius: var(--nl-radius-sm) 0 0 var(--nl-radius-sm);
+  background: var(--nl-accent);
+  color: var(--nl-accent-contrast);
+  font-weight: 800;
+}
+
+.DiscussionPage-nav .item-controls .Dropdown-toggle {
+  height: 44px;
+  border-radius: 0 var(--nl-radius-sm) var(--nl-radius-sm) 0;
+  background: var(--nl-accent);
+  color: var(--nl-accent-contrast);
+}
+
+.DiscussionPage-nav .item-controls .SplitDropdown.itemCount1 .SplitDropdown-button {
+  border-radius: var(--nl-radius-sm);
+}
+
+.NewLife-discussionsButton {
+  width: 100%;
+  height: 42px;
+  justify-content: center;
+  border-radius: var(--nl-radius-sm);
+  background: var(--nl-surface-2);
+  color: var(--nl-muted);
+  font-weight: 700;
+}
+
+.NewLife-discussionsButton:hover {
+  background: var(--nl-accent-soft);
+  color: var(--nl-accent-strong);
+}
+
+// fof/bookmarks adds its own sidebar control. Match the discussions button and
+// replace the extension's blue bookmarked state with the theme accent.
+.DiscussionPage-nav .Button--bookmark {
+  width: 100%;
+  height: 42px;
+  justify-content: center;
+  border-radius: var(--nl-radius-sm);
+  background: var(--nl-surface-2);
+  color: var(--nl-muted);
+  font-weight: 700;
+}
+
+.DiscussionPage-nav .Button--bookmark:hover {
+  background: var(--nl-accent-soft);
+  color: var(--nl-accent-strong);
+}
+
+.DiscussionPage .DiscussionPage-nav .Button--bookmark.Button--bookmarked {
+  background: var(--nl-accent);
+  color: var(--nl-accent-contrast);
+}
+
+.DiscussionPage .DiscussionPage-nav .Button--bookmark.Button--bookmarked:hover {
+  background: var(--nl-accent-strong);
+  color: var(--nl-accent-contrast);
+}
+
+// The subscription split button is the other full-width action in the
+// discussion sidebar. Give its non-primary half the same weight as the
+// "Обсуждения" button instead of leaving it as a borderless, low-contrast row.
+.DiscussionPage-nav .ButtonGroup:not(.itemCount1) .Button:first-of-type:not(.Button--primary) {
+  height: 42px;
+  border-radius: var(--nl-radius-sm) 0 0 var(--nl-radius-sm);
+  background: var(--nl-surface-2);
+  color: var(--nl-muted);
+  font-weight: 700;
+}
+
+.DiscussionPage-nav .SubscriptionMenu .Dropdown-toggle {
+  height: 42px;
+  border-radius: 0 var(--nl-radius-sm) var(--nl-radius-sm) 0;
+  background: var(--nl-surface-2);
+  color: var(--nl-muted);
+}
+
+// Scrubber card
+.DiscussionPage-nav .item-scrubber .Scrubber {
+  padding: 14px 16px;
+  border: 1px solid var(--nl-border);
+  border-radius: var(--nl-radius);
+  background: var(--nl-surface-2);
+}
+
+.DiscussionPage-nav .Scrubber-index {
+  color: var(--nl-heading);
+  font-family: var(--nl-font);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.DiscussionPage-nav .Scrubber-description {
+  color: var(--nl-muted);
+  font-family: var(--nl-font);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.DiscussionPage-nav .Scrubber-bar {
+  border-radius: var(--nl-radius-pill);
+}
+
+// The core track colours the empty parts with --control-bg, which is the same
+// colour as the scrubber card in NewLife, so the "after" line disappears.
+.Scrubber-before,
+.Scrubber-after {
+  border-inline-start-color: var(--nl-border-strong);
+}
+
+// The unread label is a quiet hint, not a heading.
+.Scrubber-unread {
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+// The core scrubber is a 300px timeline. A compact card reads better in the
+// right rail, especially on short discussions.
+.DiscussionPage-nav .Scrubber-scrollbar {
+  height: 170px;
+}
+
+@media @desktop-hd {
+  .DiscussionPage-nav .Scrubber-scrollbar {
+    height: 210px;
+  }
+}
+
+// Sidebar note / widget placeholders
+.NewLife-sidebarNote {
+  margin-top: 12px;
+  padding: 16px;
+  border: 1px solid var(--nl-border);
+  border-radius: var(--nl-radius);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--nl-accent-soft) 65%, var(--nl-surface)), var(--nl-surface));
+  color: var(--nl-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.NewLife-sidebarNote strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--nl-heading);
+  font-size: 13px;
+}
+
+@media @phone {
+  .IndexPage-nav.sideNav,
+  .DiscussionPage-nav {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+// Inside the fixed shell column the sidebar *is* the panel, so the inner nav
+// must not look like a card of its own.
+@media @desktop-up {
+  .Page-sidebar .IndexPage-nav.sideNav,
+  .Page-sidebar .DiscussionPage-nav,
+  .Page-sidebar .UserPage-nav,
+  .Page-sidebar .TagsPage-nav {
+    width: 100%;
+    align-self: stretch;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .Page-sidebar .DiscussionPage-nav > ul,
+  .Page-sidebar .DiscussionPage-nav > ul > li {
+    width: 100%;
+  }
+
+  // Core hard-codes the discussion sidebar to 180px. The shell column is
+  // wider, and the reply/follow controls need that width.
+  .Page.DiscussionPage .Page-sidebar {
+    width: ~"calc(var(--nl-sidebar-width) + 15px)";
+    max-width: none;
+  }
+
+  // Every tag row gets the same 26px icon slot, so names do not shift when
+  // Font Awesome glyphs have different widths.
+  .Page-sidebar .IndexPage-nav .Dropdown--select .Dropdown-menu > li[class*='item-tag'] .Button-icon {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+    margin-inline: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0;
+    background: none;
+    color: var(--color, var(--nl-muted)) !important;
+    font-size: 12px;
+  }
+
+  // A tag without an icon gets a small colour dot inside that slot.
+  .Page-sidebar .IndexPage-nav .Dropdown--select .Dropdown-menu > li[class*='item-tag'] .TagIcon:empty::before {
+    content: "";
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color, var(--nl-border-strong));
+  }
+
+  .Page-sidebar .IndexPage-nav .Dropdown-separator {
+    display: none;
+  }
+}
+
+// On phones the discussion controls are moved into the fixed header. Core's
+// primary control has to stay a compact icon at the right edge; the desktop
+// sidebar rules above would otherwise stretch it over the whole header.
+@media @phone {
+  .DiscussionPage-nav .item-controls .ButtonGroup,
+  .DiscussionPage-nav .item-controls .SplitDropdown {
+    width: auto;
+  }
+
+  .DiscussionPage-nav .item-controls .Dropdown-toggle {
+    width: 40px;
+    height: var(--header-height-phone);
+    padding: 13px !important;
+    border-radius: 0;
+    background: transparent !important;
+    color: var(--header-control-color) !important;
+  }
+
+  // Core stacks the discussion controls as inline blocks with 15px margins.
+  // On a phone they read better as a centered, wrapping row of pills.
+  .DiscussionPage-nav > ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: calc(100% - 30px);
+    margin: 10px auto;
+  }
+
+  .DiscussionPage-nav > ul > li {
+    display: block;
+    margin: 0;
+  }
+
+  .DiscussionPage-nav > ul > li:not(.item-controls):not(.item-scrubber) > .Button,
+  .DiscussionPage-nav > ul > li:not(.item-controls):not(.item-scrubber) > .ButtonGroup,
+  .DiscussionPage-nav > ul > li:not(.item-controls):not(.item-scrubber) > .ButtonGroup > .Button,
+  .DiscussionPage-nav .NewLife-discussionsButton,
+  .DiscussionPage-nav .Button--bookmark {
+    width: auto;
+  }
+
+  // These two items only host the fixed header controls. Keep them out of the
+  // wrapping flow so they do not add phantom gaps between the visible pills.
+  .DiscussionPage-nav > ul > .item-controls,
+  .DiscussionPage-nav > ul > .item-scrubber {
+    position: absolute;
+    width: 0;
+    height: 0;
+    margin: 0;
+    overflow: visible;
+  }
+}

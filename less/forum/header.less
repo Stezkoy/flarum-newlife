@@ -1,0 +1,262 @@
+// ── Header ───────────────────────────────────────────────────────────────────
+// The header is part of the shell: full width, solid shell background, brand
+// on the left and controls on the right. The content window floats below it.
+
+@media @tablet-up {
+  .App-header {
+    position: fixed;
+    inset-inline-start: 0;
+    inset-inline-end: -15px;
+    top: 0;
+    z-index: var(--zindex-header);
+    height: var(--nl-header-height);
+    padding: 0;
+    border: 0;
+    background: var(--nl-surface);
+
+    .container {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      padding-inline-start: 24px;
+      padding-inline-end: 39px;
+      // The content window starts 8px below the header for its shadow, so
+      // nudge the brand and controls down to keep them optically centred.
+      margin: 4px 0 0;
+      transition: padding-inline-start 0.2s ease;
+    }
+
+    .Header-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1;
+    }
+
+    .Header-title a {
+      color: var(--nl-accent);
+    }
+
+    .Header-title a:hover {
+      color: var(--nl-accent-strong);
+    }
+
+    .Header-title img,
+    .Header-title .Header-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+    }
+
+    .Header-primary {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-inline-start: 18px;
+    }
+
+    .Header-secondary {
+      margin-inline-start: auto;
+    }
+
+    .Header-controls {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin: 0;
+    }
+
+    .Header-controls > li > .Button,
+    .Header-controls > li > .Dropdown > .Button {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--nl-radius-pill);
+      color: var(--nl-muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .Header-controls > li > .Button:hover,
+    .Header-controls > li > .Dropdown > .Button:hover {
+      background: color-mix(in srgb, var(--nl-surface) 65%, transparent);
+      color: var(--nl-link);
+    }
+  }
+
+  // The content window is above the shell bars so its shadow is not clipped.
+  // When a header menu is open, lift the header back above the window.
+  .App-header:has(.Dropdown.open) {
+    z-index: calc(var(--zindex-header) + 30);
+  }
+
+  // The discussion page has a back control in the header. Keep it inside the
+  // shell and move the brand clear of it.
+  // Reserve room for both the back and pane-pin buttons even while the pin is
+  // hidden, so pinning the pane does not nudge the brand sideways.
+  .App-header:has(.Header-navigation .Navigation-back) .container {
+    padding-inline-start: 65px;
+  }
+
+  // When the pane/pin appears, slide the brand just enough to clear both
+  // header buttons.
+  .hasPane.paneShowing .App-header .container,
+  .hasPane.panePinned .App-header .container {
+    padding-inline-start: 100px;
+  }
+
+  .App-header .Header-navigation {
+    inset-inline-start: 14px;
+    top: 7px;
+    width: 38px;
+    height: 38px;
+    z-index: 1;
+  }
+
+  .App-header .Header-navigation .Button {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 12px;
+    background: var(--nl-surface);
+    color: var(--nl-muted);
+    box-shadow: var(--nl-shadow-sm);
+  }
+
+  // Core joins back and pin into one segmented control, which leaves a square
+  // inner edge when the pane is shown or pinned. Keep both buttons rounded.
+  .App-header .Header-navigation .Navigation-back,
+  .App-header .Header-navigation .Navigation-pin {
+    border-radius: 12px !important;
+  }
+}
+
+// The mobile/drawer copy of the same navigation buttons is rendered outside
+// the desktop header; keep its corners rounded as well.
+.Navigation-back,
+.Navigation-pin {
+  border-radius: 12px !important;
+}
+
+@media @tablet-up {
+
+  .App-header .Header-navigation .Button:hover {
+    background: var(--nl-surface-2);
+    color: var(--nl-link);
+  }
+}
+
+// Search
+.Header-controls .Search-input,
+.GlobalSearch .Search-input,
+.Search-input input {
+  height: 38px;
+  border: 1px solid transparent;
+  border-radius: var(--nl-radius-pill);
+  background: color-mix(in srgb, var(--nl-surface) 70%, transparent);
+  color: var(--nl-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.Header-controls .Search-input:focus,
+.GlobalSearch .Search-input:focus,
+.Search-input input:focus {
+  border-color: color-mix(in srgb, var(--nl-accent) 45%, var(--nl-border));
+  background: var(--nl-surface);
+  outline: none;
+  box-shadow: none;
+}
+
+// The collapsed search control is a Button, so it must look like the other
+// header controls instead of keeping the search field's white background.
+.Header-controls .Search-input.Button,
+.GlobalSearch .Search-input.Button,
+.Search-input.Button {
+  background: transparent;
+  color: var(--nl-muted);
+}
+
+.Header-controls .Search-input.Button:hover,
+.GlobalSearch .Search-input.Button:hover,
+.Search-input.Button:hover {
+  background: color-mix(in srgb, var(--nl-surface) 65%, transparent);
+  color: var(--nl-link);
+}
+
+// ── Dropdowns ───────────────────────────────────────────────────────────────
+// Header menus, toolbar sorting, card moderation and third-party popovers all
+// share the same surface: white card, 1px border, soft shadow, rounded rows.
+.Dropdown-menu,
+.Header-controls .Dropdown-menu,
+.Header-secondary .Dropdown-menu {
+  padding: 6px;
+  border: 1px solid var(--nl-border);
+  border-radius: var(--nl-radius);
+  background: var(--nl-surface);
+  box-shadow: var(--nl-shadow);
+}
+
+.Dropdown-menu > li > a,
+.Dropdown-menu > li > button,
+.Dropdown-menu > li > span {
+  border-radius: var(--nl-radius-sm);
+  color: var(--nl-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.Dropdown-menu > li > a:hover,
+.Dropdown-menu > li > button:hover {
+  background: var(--nl-surface-2);
+  color: var(--nl-link);
+}
+
+.Dropdown-menu > li.active > a,
+.Dropdown-menu > li.active > button {
+  background: var(--nl-surface-2);
+  color: var(--nl-link);
+}
+
+// Phone: the core drawer still owns the header.
+@media @phone {
+  .App-drawer {
+    background: var(--nl-surface);
+    border-inline-end: 1px solid var(--nl-border);
+  }
+
+  .App-header .Header-title {
+    color: var(--nl-heading);
+    font-weight: 800;
+  }
+
+  // Keep every control in the phone header drawer on the same muted colour:
+  // search, locale, theme, session and other dropdown toggles.
+  .Header-controls > li > .Button,
+  .Header-controls > li .Dropdown-toggle.Button,
+  .Header-controls > li .Search-input.Button,
+  .Header-controls > li .LinkButton.Button {
+    color: var(--nl-muted);
+  }
+
+  // Core gives every item in a phone dropdown a body background. The menu
+  // already has its own surface, so keep the rows transparent and only tint
+  // them on hover/active.
+  .Dropdown .Dropdown-menu > li > a,
+  .Dropdown .Dropdown-menu > li > button {
+    background: transparent;
+  }
+
+  .Dropdown .Dropdown-menu > li > a:hover,
+  .Dropdown .Dropdown-menu > li > button:hover,
+  .Dropdown .Dropdown-menu > li.active > a,
+  .Dropdown .Dropdown-menu > li.active > button {
+    background: var(--nl-surface-2);
+    color: var(--nl-link);
+  }
+}

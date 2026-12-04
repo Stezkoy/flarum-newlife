@@ -1,0 +1,56 @@
+// ── Responsive tuning ───────────────────────────────────────────────────────
+
+@media @tablet {
+  .Page-container.container {
+    gap: 24px;
+  }
+
+  .IndexPage .Page-sidebar,
+  .UserPage .Page-sidebar,
+  .TagsPage .Page-sidebar {
+    width: 100%;
+    margin-top: 18px;
+  }
+
+  .IndexPage-nav.sideNav,
+  .DiscussionPage-nav,
+  .UserPage-nav {
+    border-radius: var(--nl-radius);
+  }
+
+  .sideNav--horizontal:after,
+  .sideNav:after {
+    border-bottom: 0;
+  }
+
+  .IndexPage .Page-content,
+  .DiscussionPage .Page-content,
+  .UserPage .Page-content {
+    border-radius: var(--nl-radius);
+  }
+}
+
+@media @desktop-up {
+  // Keep the sidebar keyboard/scroll friendly.
+  .Page-sidebar::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .Page-sidebar::-webkit-scrollbar-thumb {
+    border: 2px solid var(--nl-bg);
+    border-radius: var(--nl-radius-pill);
+    background: color-mix(in srgb, var(--nl-accent) 30%, var(--nl-border));
+  }
+}
+
+@media @desktop-xl {
+  :root {
+    // The right sidebar width is controlled from the theme admin panel; do not
+    // pin it here or the setting stops working on wide screens.
+    --nl-page-gap: 34px;
+  }
+}
+
+// Vertical pages (tags, messages, deck, …) use the same shell sidebar as the
+// index page. The core column layout is overridden by the fixed sidebar rules
+// in layout.less.

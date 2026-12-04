@@ -1,0 +1,887 @@
+// ── NewLife shell ────────────────────────────────────────────────────────────
+// Mascloud-style shell: surface header/sidebar/footer, a tinted content window
+// with its own scroll, and white content cards inside that window.
+
+// No stepper arrows on the custom scrollbars.
+::-webkit-scrollbar-button,
+::-webkit-scrollbar-button:single-button,
+::-webkit-scrollbar-button:double-button,
+::-webkit-scrollbar-button:vertical:start:decrement,
+::-webkit-scrollbar-button:vertical:end:increment,
+::-webkit-scrollbar-button:horizontal:start:decrement,
+::-webkit-scrollbar-button:horizontal:end:increment {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+
+// The button reset only works once an element has a custom scrollbar. Without
+// a global width Chromium keeps its native 15px bar (with steppers) inside
+// textareas, dropdowns and modals, so style every scrollbar here.
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  // Inset the track by 11px at each end, and round its clip so the thumb's
+  // cap stays pill-shaped instead of being cut flat by the window corner.
+  margin-block: 11px;
+  border-radius: var(--nl-radius-pill);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: var(--nl-radius-pill);
+  background: color-mix(in srgb, var(--nl-accent) 38%, var(--nl-border));
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--nl-accent) 65%, var(--nl-border));
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+// Firefox has no ::-webkit-scrollbar support. A thin native scrollbar keeps
+// the up/down stepper buttons away there as well.
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--nl-accent) 38%, var(--nl-border)) transparent;
+  }
+}
+
+html {
+  background: var(--nl-surface);
+  // Core reserves a permanent scrollbar gutter. The shell owns the viewport,
+  // so that gutter only reads as a stray strip on the far right.
+  scrollbar-gutter: auto !important;
+}
+
+body {
+  margin: 0;
+  background: var(--nl-surface);
+  color: var(--nl-text);
+}
+
+.App {
+  background: var(--nl-surface);
+}
+
+// ── Phone / base ────────────────────────────────────────────────────────────
+.Page-hero .Hero {
+  position: relative;
+  width: calc(100% - 20px);
+  margin: 10px auto 0;
+  overflow: hidden;
+  border: 1px solid var(--nl-border);
+  border-radius: var(--nl-radius);
+  background:
+    radial-gradient(circle at 10% 0%, color-mix(in srgb, var(--nl-accent) 18%, transparent), transparent 42%),
+    linear-gradient(135deg, var(--nl-surface) 0%, color-mix(in srgb, var(--nl-accent-soft) 55%, var(--nl-surface)) 100%);
+  color: var(--nl-text);
+  text-align: start;
+  box-shadow: var(--nl-shadow-sm);
+
+  .container {
+    max-width: 760px;
+    padding: 26px 20px;
+    margin-inline: auto;
+  }
+
+  h1 {
+    margin: 0;
+    color: var(--nl-heading);
+    font-size: clamp(26px, 8vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+  }
+
+  // Heroes that use core's narrow container read as a centred introduction.
+  .containerNarrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .containerNarrow .Hero-subtitle {
+    margin-inline: auto;
+  }
+
+  .Hero-subtitle {
+    max-width: 58ch;
+    margin-top: 12px;
+    color: var(--nl-muted);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .Hero-close {
+    color: var(--nl-muted);
+    opacity: 0.65;
+  }
+}
+
+.Page-content {
+  background: var(--nl-surface);
+  border: 1px solid var(--nl-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+// The profile hero is followed directly by the posts; keep a visible gap
+// between the hero and the first content card.
+.UserPage .Page-container.container,
+.MessagesPage .Page-container.container {
+  padding-top: 18px;
+}
+
+.IndexPage .Page-content,
+.DiscussionPage .Page-content,
+.TagsPage .Page-content,
+.UserPage .Page-content,
+.SettingsPage .Page-content {
+  padding: 18px 14px;
+}
+
+.IndexPage .Page-content,
+.DiscussionPage .Page-content {
+  padding: 0;
+}
+
+// ── Tablet: the window card, fixed header/footer, surface shell ─────────────
+@media @tablet-up {
+  .App {
+    padding-top: var(--nl-header-height);
+    padding-bottom: var(--nl-footer-height);
+  }
+
+  .App-content {
+    padding: 14px;
+    background: var(--nl-surface);
+  }
+
+  .Page-main {
+    max-width: var(--nl-content-max);
+    min-height: calc(100dvh - var(--nl-header-height) - var(--nl-footer-height) - 28px);
+    margin: 0 auto;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--nl-radius-lg);
+    background: var(--nl-bg);
+    box-shadow: var(--nl-shadow);
+  }
+
+  .Page-container.container {
+    display: block;
+    width: 100%;
+    max-width: var(--nl-content-max);
+    margin: 0 auto;
+    padding: 0 var(--nl-content-padding) 24px;
+  }
+
+  .Page-content {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .TagsPage .Page-content,
+  .UserPage .Page-content,
+  .SettingsPage .Page-content,
+  .NotificationsPage .Page-content {
+    padding: 0;
+  }
+
+  // The hero lives on the tinted window. The discussion hero is a white card,
+  // exactly like an article header on mascloud.
+  .Page-hero {
+    margin: 0;
+  }
+
+  .Page-hero .Hero {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid var(--nl-border);
+    border-radius: 0;
+    box-shadow: none;
+    background:
+      radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--nl-accent) 17%, transparent), transparent 42%),
+      transparent;
+
+    .container {
+      max-width: var(--nl-content-max);
+      padding: clamp(32px, 4vw, 52px) 40px;
+      margin-inline: auto;
+    }
+
+    h1 {
+      max-width: 18ch;
+      font-size: clamp(34px, 4vw, 54px);
+      line-height: 1.04;
+    }
+
+    .Hero-subtitle {
+      max-width: 62ch;
+      margin-top: 16px;
+      font-size: clamp(16px, 1.4vw, 19px);
+      line-height: 1.6;
+    }
+  }
+
+  .DiscussionPage .Page-hero .Hero {
+    // Match .DiscussionPage .Page-content: the container's 24px gutters,
+    // capped by the content width. Core narrows the content column on wide
+    // screens, so the hero follows that cap below.
+    width: calc(100% - 48px);
+    max-width: calc(var(--nl-content-max) - 48px);
+    margin: 24px auto 14px;
+    // The content column's cap is expressed in `ch`; use the same font size
+    // so `100ch` means the same width in the hero.
+    font-size: var(--post-font-size);
+    border: 1px solid var(--nl-border);
+    border-radius: 18px;
+    background: var(--nl-surface);
+    box-shadow: var(--nl-shadow-sm);
+
+    .container {
+      padding: 28px 36px;
+    }
+
+    h1 {
+      max-width: none;
+      font-size: clamp(30px, 3.2vw, 44px);
+    }
+  }
+
+  @media @desktop-hd {
+    .DiscussionPage .Page-hero .Hero {
+      max-width: var(--discussion-content-max-width);
+    }
+  }
+
+  // Footer bar: full width, connected to the surface shell. Its height follows
+  // the link rows; the theme JS mirrors that height into --nl-footer-height so
+  // the content window and composer stay clear of it.
+  .App-footer,
+  #footer {
+    position: fixed;
+    inset-inline-start: 0;
+    inset-inline-end: -15px;
+    bottom: 0;
+    z-index: var(--zindex-header);
+    height: auto;
+    min-height: 48px;
+    border-top: 0;
+    background: var(--nl-surface);
+  }
+
+  .Footer .container,
+  .Footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 16px;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 48px;
+    padding: 6px 39px;
+    margin: 0;
+    color: var(--nl-muted);
+    font-size: 12px;
+    text-align: center;
+  }
+
+  // Keep the links and the scroll buttons together on the right edge. The
+  // wrapper can still wrap its children when the links need several rows.
+  .Footer-container .NewLife-footerMeta,
+  .Footer-container .NewLife-footerLinks {
+    justify-content: flex-end;
+  }
+
+  .NewLife-footerScroll {
+    padding-inline-start: 14px;
+    margin-inline-start: 2px;
+    border-inline-start: 1px solid var(--nl-border);
+  }
+}
+
+// ── Composer ────────────────────────────────────────────────────────────────
+// Keep the composer above the footer, centered in the content area, and its
+// action bar clear of the fixed footer.
+@media @tablet-up {
+  .App-composer {
+    bottom: var(--nl-footer-height);
+    z-index: calc(~"var(--zindex-composer) + 20");
+  }
+
+  .App-composer .Composer:not(.fullScreen):not(.minimized) {
+    display: flex;
+    flex-direction: column;
+    // Core's height calculation ignores the composer content's top padding,
+    // so the footer used to hang below the viewport and under the shell
+    // footer. A tall flex composer keeps the action bar inside the card.
+    min-height: 390px;
+    margin-inline-start: auto;
+    margin-inline-end: auto;
+    max-width: 1000px;
+  }
+
+  .App-composer .Composer:not(.fullScreen):not(.minimized) .Composer-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    box-sizing: border-box;
+    max-width: 1000px;
+  }
+
+  // The avatar is floated, so only the content column becomes a flex stack.
+  .App-composer .Composer:not(.fullScreen):not(.minimized) .ComposerBody {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .App-composer .Composer:not(.fullScreen):not(.minimized) .ComposerBody-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .App-composer .Composer:not(.fullScreen):not(.minimized) .ComposerBody-editor,
+  .App-composer .Composer:not(.fullScreen):not(.minimized) .TextEditor,
+  .App-composer .Composer:not(.fullScreen):not(.minimized) .TextEditor-editorContainer {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .App-composer .Composer:not(.fullScreen):not(.minimized) .TextEditor-editor {
+    // Override Flarum's inline editor height so the editing area fills the
+    // taller card instead of leaving a dead strip above the action bar.
+    min-height: 260px;
+  }
+
+  .App-composer .Composer:not(.fullScreen):not(.minimized) .TextEditor-controls {
+    flex: 0 0 auto;
+  }
+
+  .App-composer .Composer-footer {
+    margin-inline-start: 0;
+    margin-inline-end: 0;
+  }
+}
+
+@media @desktop-up {
+  .App-composer {
+    inset-inline-end: var(--nl-sidebar-width);
+  }
+}
+
+.NewLife-footerCopyright {
+  flex: 0 0 auto;
+  color: var(--nl-muted);
+  font-weight: 800;
+}
+
+// Links can be numerous and are edited in the admin panel. Keep every label on
+// one line, but wrap the links themselves so the footer grows instead of
+// squeezing the text or hiding links in a scroll strip. The scroll buttons live
+// next to this block, not inside it.
+.NewLife-footerMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  flex: 0 1 auto;
+  gap: 4px 18px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.NewLife-footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  flex: 0 1 auto;
+  gap: 4px 18px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.NewLife-footerLinks a {
+  flex: 0 0 auto;
+  color: var(--nl-muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.NewLife-footerLinks a:hover {
+  color: var(--nl-link);
+  text-decoration: none;
+}
+
+.NewLife-footerScroll {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.NewLife-footerScrollButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--nl-muted);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.NewLife-footerScrollButton:hover {
+  background: var(--nl-surface-2);
+  color: var(--nl-link);
+}
+
+.NewLife-footerScrollButton:focus-visible {
+  outline: 2px solid var(--nl-accent);
+  outline-offset: 1px;
+}
+
+// ── Desktop: fixed shell, content window with its own scroll ───────────────
+@media @desktop-up {
+  // The window itself is fixed between the header/footer. Its content scrolls
+  // inside it, so the card never slides under the header or footer.
+  html,
+  body {
+    width: 100vw;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  // Lock the document itself. Without this the body keeps a 15px scrollbar
+  // gutter on the far right, which reads as a white strip beside the shell.
+  body {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100%;
+  }
+
+  .App {
+    box-sizing: border-box;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  // Core's IndexPage writes an inline min-height (window + hero) for its
+  // document-scroll restoration. The fixed window scrolls itself, so that
+  // min-height only creates a scrollbar gutter on the far right.
+  #app.App {
+    min-height: 0 !important;
+  }
+
+  .App-content {
+    position: fixed;
+    // Leave a small gap under the header and above the footer so the window
+    // shadow is not hidden behind the fixed shell bars.
+    top: ~"calc(var(--nl-header-height) + 8px)";
+    bottom: ~"calc(var(--nl-footer-height) + 8px)";
+    left: 0;
+    right: var(--nl-sidebar-width);
+    margin: 0 14px 0 8px;
+    padding: 0;
+    z-index: 1010;
+    overflow-y: auto;
+    border: 0;
+    border-radius: var(--nl-radius-lg);
+    background:
+      radial-gradient(circle at 88% -8%, color-mix(in srgb, var(--nl-accent) 9%, transparent), transparent 34rem),
+      var(--nl-bg);
+    box-shadow: var(--nl-shadow);
+  }
+
+  .App-content::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .App-content::-webkit-scrollbar-track {
+    background: transparent;
+    margin-block: 10px;
+    border-radius: var(--nl-radius-pill);
+  }
+
+  .App-content::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: var(--nl-radius-pill);
+    background: color-mix(in srgb, var(--nl-accent) 38%, var(--nl-border));
+    background-clip: padding-box;
+  }
+
+  .App-content::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--nl-accent) 65%, var(--nl-border));
+    background-clip: padding-box;
+  }
+
+  .Page-main {
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .Page-container.container {
+    max-width: var(--nl-content-max);
+    margin: 0 auto;
+    padding: 0 var(--nl-content-padding) 24px;
+  }
+
+  .Page-sidebar {
+    position: fixed;
+    top: var(--nl-header-height);
+    bottom: var(--nl-footer-height);
+    inset-inline-end: -15px;
+    z-index: calc(~"var(--zindex-header) - 1");
+    display: flex;
+    flex-direction: column;
+    width: ~"calc(var(--nl-sidebar-width) + 15px)";
+    margin: 0;
+    padding: 18px ~"calc(var(--nl-sidebar-padding) + 15px)" 18px var(--nl-sidebar-padding);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-inline-start: 0;
+    background: var(--nl-surface);
+  }
+
+  .Page-sidebar::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  .Page-sidebar::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: var(--nl-radius-pill);
+    background: color-mix(in srgb, var(--nl-accent) 28%, var(--nl-border));
+    background-clip: padding-box;
+  }
+
+  .Page-sidebar .IndexPage-nav.sideNav,
+  .Page-sidebar .DiscussionPage-nav,
+  .Page-sidebar .UserPage-nav,
+  .Page-sidebar .TagsPage-nav {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  // The core sidebar nav is sticky with a header-height offset. The sidebar
+  // column itself is already the scrollport, so that offset only pushes the
+  // discussion controls down by the header height. Keep them flush with the
+  // same 18px padding as the index sidebar.
+  .Page-sidebar .DiscussionPage-nav {
+    position: static;
+    top: auto;
+  }
+
+  .Page-sidebar .IndexPage-nav.sideNav > ul > li,
+  .Page-sidebar .DiscussionPage-nav > ul > li {
+    margin-bottom: 8px;
+  }
+
+  // Core turns the nav into a horizontal strip on vertical pages (tags,
+  // messages, deck). Keep it as the normal stacked sidebar navigation.
+  .Page--vertical .Page-sidebar .IndexPage-nav.sideNav > ul {
+    display: block;
+    width: 100%;
+  }
+
+  .Page--vertical .Page-sidebar .IndexPage-nav.sideNav > ul > li,
+  .Page--vertical .Page-sidebar .IndexPage-nav.sideNav .item-nav,
+  .Page--vertical .Page-sidebar .IndexPage-nav.sideNav .App-titleControl,
+  .Page--vertical .Page-sidebar .IndexPage-nav.sideNav .App-primaryControl,
+  .Page--vertical .Page-sidebar .IndexPage-nav.sideNav .IndexPage-newDiscussion {
+    display: block;
+    width: 100%;
+  }
+
+  .Page--vertical .Page-sidebar .IndexPage-nav.sideNav .App-titleControl .Dropdown-toggle {
+    width: 100%;
+  }
+
+  .Page--vertical .Page-sidebar .IndexPage-nav.sideNav .IndexPage-newDiscussion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .Page--vertical .Page-sidebar .IndexPage-nav.sideNav .Dropdown--select .Dropdown-menu {
+    position: static;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .Page--vertical .Page-sidebar .IndexPage-nav.sideNav .Dropdown--select .Dropdown-menu > li {
+    display: block;
+    width: 100%;
+    margin: 2px 0;
+  }
+
+  .Page--vertical .Page-sidebar .IndexPage-nav.sideNav .Dropdown--select .Dropdown-menu > li > a {
+    width: 100%;
+  }
+}
+
+// ── Deck: fill the content window, scroll the columns ───────────────────────
+// Core sizes `.DeckPage` against the document viewport. NewLife's content
+// window is shorter because of the fixed header/footer, so the deck has to
+// take the window's height instead and let each `.DeckColumn-body` scroll.
+@media @tablet-up {
+  .App--deck {
+    .App-content {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding-bottom: 0;
+    }
+
+    .App-content > #content {
+      flex: 1;
+      min-height: 0;
+    }
+
+    #content > .Page {
+      height: 100%;
+      min-height: 0;
+    }
+
+    .DeckPage {
+      height: 100%;
+      min-height: 0;
+      padding-bottom: 0;
+    }
+
+    .DeckPage .Page-main {
+      height: 100%;
+      min-height: 0;
+    }
+
+    .DeckPage .Page-container {
+      flex: none;
+    }
+
+    .DeckPage-deck,
+    .Deck {
+      flex: 1;
+      min-height: 0;
+    }
+  }
+}
+
+// Fullscreen deck: core hides the forum chrome, but NewLife's content window is
+// still pinned to the old header/sidebar offsets. Let the window itself take
+// 95% of the viewport so the columns really use the screen.
+@media @tablet-up {
+  .App--deck.App--deckFullscreen {
+    .App-content {
+      position: fixed;
+      inset: 2.5vh 2.5vw;
+      margin: 0;
+      padding: 0;
+      border-radius: var(--nl-radius-lg);
+    }
+
+    .Page-main {
+      max-width: none;
+      margin: 0;
+    }
+
+    .DeckPage {
+      height: 100%;
+    }
+  }
+}
+
+// The footer is part of the shell chrome, so fullscreen hides it too; otherwise
+// it would sit over the bottom of the enlarged deck window.
+.App--deck.App--deckFullscreen .App-footer,
+.App--deck.App--deckFullscreen #footer {
+  display: none;
+}
+
+// ── Tablet keeps the window but not the fixed sidebar ───────────────────────
+@media @tablet {
+  .Page-sidebar {
+    margin-top: 24px;
+  }
+}
+
+// Vertical pages (tags, messages, deck, …) use the same fixed shell sidebar
+// as the index page. The core column layout no longer applies there.
+
+@media @phone {
+  .Page-main {
+    min-height: 0;
+  }
+
+  // On phones the content sits directly on the page surface. The extra card
+  // background and border only add a visible frame around the whole page.
+  .Page-content {
+    border: 0;
+    background: transparent;
+  }
+
+  // The mobile shell flows normally. Remove the desktop composer's reserved
+  // bottom space and give the footer its own padding, so it ends the page
+  // instead of floating above a 50px blank strip.
+  #app.App {
+    padding-bottom: 0;
+  }
+
+  // Keep the breathing room after the last content item inside the page
+  // surface. A margin on the footer itself just makes the white footer look
+  // 24px taller, because the page and footer share the same colour.
+  .App-content {
+    padding-bottom: 24px;
+  }
+
+  .App-footer,
+  #footer {
+    margin-top: 0;
+    height: auto;
+    padding: 14px 0 calc(~"14px + env(safe-area-inset-bottom, 0px)");
+    background: var(--nl-surface);
+  }
+
+  .Footer .container,
+  .Footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 16px;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    padding: 0 16px;
+    margin: 0;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .NewLife-footerMeta,
+  .NewLife-footerLinks {
+    gap: 4px 16px;
+  }
+
+  // ── Mobile tab bar ────────────────────────────────────────────────────────
+  // acpl/mobile-tab ships its own variables. Map them onto the NewLife shell:
+  // surface background, hairline border, muted labels and the theme accent for
+  // the active tab.
+  body .MobileTab {
+    --mobile-tab-bg: var(--nl-surface);
+    --mobile-tab-item-color: var(--nl-muted);
+    --mobile-tab-item-active-color: var(--nl-accent);
+    --mobile-tab-shadow: 0 -4px 14px color-mix(in srgb, var(--nl-text) 8%, transparent);
+
+    border-top: 1px solid var(--nl-border);
+  }
+
+  body .MobileTab-items {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+
+  body .MobileTab-items > li > .LinkButton,
+  body .MobileTab-items > li > .Button,
+  body .MobileTab-items > li > .ButtonGroup > .Button {
+    gap: 4px;
+    padding: 7px 4px 5px;
+    border-radius: 0;
+    color: var(--nl-muted);
+    font-family: var(--nl-font);
+    transition: color 150ms ease;
+  }
+
+  body .MobileTab-items > li > .LinkButton .Button-icon,
+  body .MobileTab-items > li > .Button .Button-icon,
+  body .MobileTab-items > li > .ButtonGroup > .Button .Button-icon {
+    font-size: 19px;
+  }
+
+  body .MobileTab-items > li > .LinkButton .Button-label,
+  body .MobileTab-items > li > .Button .Button-label,
+  body .MobileTab-items > li > .ButtonGroup > .Button .Button-label {
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  body .MobileTab-items > li > [active='true'] {
+    color: var(--nl-accent);
+  }
+
+  body .MobileTab-items > li > [active='true']::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 22px;
+    height: 2px;
+    border-radius: 0 0 2px 2px;
+    background: var(--nl-accent);
+    transform: translateX(-50%);
+  }
+
+  body .MobileTab-items > li > .LinkButton:hover,
+  body .MobileTab-items > li > .Button:hover,
+  body .MobileTab-items > li > .ButtonGroup > .Button:hover {
+    color: var(--nl-link);
+    background: transparent;
+    box-shadow: none;
+  }
+
+  body .MobileTab-items > li > [active='true']:hover {
+    color: var(--nl-accent);
+  }
+}

@@ -1,0 +1,33 @@
+{
+    "extends": "flarum-tsconfig",
+    "include": [
+        "src/**/*",
+        "../vendor/*/*/js/dist-typings/@types/**/*",
+        "../../../vendor/*/*/js/dist-typings/@types/**/*",
+        "../../../../vendor/*/*/js/dist-typings/@types/**/*",
+        "@types/**/*"
+    ],
+    "compilerOptions": {
+        "rootDir": "./src",
+        "declarationDir": "./dist-typings",
+        "moduleResolution": "bundler",
+        "baseUrl": ".",
+        "paths": {
+            "flarum/*": [
+                "../vendor/flarum/core/js/dist-typings/*",
+                "../../../vendor/flarum/core/js/dist-typings/*",
+                "../../../../vendor/flarum/core/js/dist-typings/*"
+            ],
+            "ext:flarum/tags/*": [
+                "../vendor/flarum/tags/js/dist-typings/*",
+                "../../../vendor/flarum/tags/js/dist-typings/*",
+                "../../../../vendor/flarum/tags/js/dist-typings/*"
+            ],
+            "ext:flarum/messages/*": [
+                "../vendor/flarum/messages/js/dist-typings/*",
+                "../../../vendor/flarum/messages/js/dist-typings/*",
+                "../../../../vendor/flarum/messages/js/dist-typings/*"
+            ]
+        }
+    }
+}

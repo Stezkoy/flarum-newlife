@@ -1,0 +1,504 @@
+// ── Third-party pages ───────────────────────────────────────────────────────
+// Blog, chat, wiki and category pages each bring their own layout. These
+// rules keep their content inside the NewLife shell and reuse the theme's
+// surfaces instead of their stock cards.
+
+// ── Fof Widgets ─────────────────────────────────────────────────────────────
+// The start-top and start-bottom widgets sit inside the right sidebar; their
+// stock content cards add another framed block inside the already framed
+// sidebar, so both sections stay flat.
+.App .FofWidgets-startTop .FofWidgets-Widget-content,
+.App .FofWidgets-startBottom .FofWidgets-Widget-content,
+.App .FofWidgets-topWidgetSection .FofWidgets-Widget-content {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+// The top widget lives in core's .container (15px gutters), while discussions
+// use .Page-container (24px). Add the difference and cap the widget at the
+// same centered width as the discussion container, so it does not stretch past
+// it on wide screens.
+@media @tablet-up {
+  .App .FofWidgets-topWidgetSection {
+    max-width: calc(var(--nl-content-max) - 30px);
+    margin-inline: auto;
+    padding-inline: calc(var(--nl-content-padding) - 15px);
+  }
+}
+
+.App .FofWidgets-bottomWidgetSection {
+  margin-top: 15px !important;
+  margin-bottom: 15px !important;
+}
+
+// News widget becomes a normal NewLife content card instead of a bare strip.
+.App .FofWidgets-bottomWidgetSection .FofWidgets-Widget-content {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.App .FoF-NewsWidget-content {
+  padding: 15px 14px;
+  border: 1px solid var(--nl-border);
+  border-radius: var(--nl-radius);
+  background: var(--nl-surface);
+  box-shadow: var(--nl-shadow-sm);
+  color: var(--nl-muted);
+}
+
+// One title style for every FofWidgets section.
+.App .FofWidgets-startTop .FofWidgets-Widget-title,
+.App .FofWidgets-startBottom .FofWidgets-Widget-title,
+.App .FofWidgets-sideNavAlt .FofWidgets-Widget-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: var(--nl-heading);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.App .FofWidgets-startTop .FofWidgets-Widget-title-icon,
+.App .FofWidgets-startBottom .FofWidgets-Widget-title-icon,
+.App .FofWidgets-sideNavAlt .FofWidgets-Widget-title-icon {
+  color: var(--nl-link);
+}
+
+// sideNavAlt is a second navigation/sidebar area. Put it in a real left column
+// instead of leaving it under the page content.
+@media @desktop-up {
+  .App:has(.FofWidgets-sideNavAlt) .App-content {
+    left: calc(var(--nl-left-sidebar-width) + 8px);
+  }
+
+  .App .FofWidgets-sideNavAlt {
+    position: fixed;
+    top: calc(var(--nl-header-height) + 8px);
+    bottom: calc(var(--nl-footer-height) + 8px);
+    left: 8px;
+    z-index: 1005;
+    width: var(--nl-left-sidebar-width);
+    margin: 0;
+    padding: var(--nl-left-sidebar-padding);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .App .FofWidgets-sideNavAlt::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+
+  .App .FofWidgets-sideNavAlt .FofWidgets-Widget {
+    margin: 0 0 14px;
+  }
+
+  .App .FofWidgets-sideNavAlt .FofWidgets-Widget:last-child {
+    margin-bottom: 0;
+  }
+
+  .App .FofWidgets-sideNavAlt .FofWidgets-Widget-content {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--nl-muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .App .FofWidgets-sideNavAlt a {
+    color: var(--nl-text);
+  }
+
+  .App .FofWidgets-sideNavAlt a:hover {
+    color: var(--nl-link);
+  }
+}
+
+// Below desktop the alt sidebar belongs under the content as a normal card.
+@media (max-width: 991.98px) {
+  // On phones and tablets the right-sidebar widgets flow above the content.
+  // Give each section the same card surface as the alt sidebar below it.
+  .App .FofWidgets-startTop,
+  .App .FofWidgets-startBottom {
+    margin: 15px 0 0;
+    padding: 15px 14px;
+    border: 1px solid var(--nl-border);
+    border-radius: var(--nl-radius);
+    background: var(--nl-surface);
+    box-shadow: var(--nl-shadow-sm);
+  }
+
+  .App .FofWidgets-sideNavAlt {
+    display: block;
+    position: static;
+    width: auto;
+    margin: 16px 0 0;
+    padding: 15px 14px;
+    overflow: visible;
+    border: 1px solid var(--nl-border);
+    border-radius: var(--nl-radius);
+    background: var(--nl-surface);
+    box-shadow: var(--nl-shadow-sm);
+  }
+
+  .App .FofWidgets-sideNavAlt .FofWidgets-Widget {
+    margin: 0 0 14px;
+  }
+
+  .App .FofWidgets-sideNavAlt .FofWidgets-Widget:last-child {
+    margin-bottom: 0;
+  }
+
+  .App .FofWidgets-sideNavAlt .FofWidgets-Widget-content {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--nl-muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .App .FofWidgets-sideNavAlt a {
+    color: var(--nl-text);
+  }
+
+  .App .FofWidgets-sideNavAlt a:hover {
+    color: var(--nl-link);
+  }
+}
+
+// ── Blog ────────────────────────────────────────────────────────────────────
+// Blog pages already have their own sidebar, so the shell's empty right-hand
+// column would only leave a dead 300px strip. Let the page use that space and
+// cap its content at the same width as the rest of NewLife.
+@media @tablet-up {
+  .App.BlogOverviewPage .App-content,
+  .App.BlogItemPage .App-content {
+    right: 0;
+  }
+}
+
+// fof/blog paints the page with --code-bg, which is almost black in the dark
+// palette. Keep the shell surface instead.
+.App.BlogOverviewPage,
+.App.BlogItemPage {
+  background: var(--nl-surface) !important;
+}
+
+.FoFBlogOverview,
+.FoFBlogItem {
+  max-width: var(--nl-content-max);
+  margin-inline: auto;
+}
+
+@media @phone {
+  .App .FoFBlogOverview {
+    padding: 20px 16px;
+  }
+
+  .App .FoFBlogItem {
+    padding: 20px 0 32px;
+  }
+}
+
+.App .FoFBlogOverview .BlogFeatured-list-item,
+.App .FoFBlogOverview .BlogScrubber .BlogList-item,
+.App .BlogSideWidget,
+.App .FoFBlogItem .FoFBlog-Article .FoFBlog-Article-Container .FoFBlog-Article-Content,
+.App .FoFBlogItem .FoFBlog-Article .FoFBlog-Article-Container .FoFBlog-Article-Comments,
+.App .FoFBlogItem .FoFBlog-Article .FoFBlog-Article-Sidebar .FoFBlog-Article-Author {
+  border: 1px solid var(--nl-border);
+  border-radius: var(--nl-radius);
+  background: var(--nl-surface);
+  box-shadow: var(--nl-shadow-sm);
+  overflow: hidden;
+}
+
+.App .FoFBlogOverview .BlogFeatured-list-item,
+.App .FoFBlogOverview .BlogScrubber .BlogList-item {
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.App .FoFBlogOverview .BlogFeatured-list-item:hover,
+.App .FoFBlogOverview .BlogScrubber .BlogList-item:hover {
+  border-color: color-mix(in srgb, var(--nl-accent) 45%, var(--nl-border));
+  box-shadow: var(--nl-shadow);
+  transform: translateY(-2px);
+}
+
+.App .FoFBlogOverview .BlogFeatured-list-item-details h4,
+.App .FoFBlogOverview .BlogScrubber .BlogList-item-content h4 {
+  font-weight: 700;
+}
+
+.App .BlogSideWidget h3 {
+  color: var(--nl-heading);
+  font-weight: 800;
+}
+
+.App .BlogSideWidget-item {
+  color: var(--nl-muted);
+  font-weight: 600;
+}
+
+.App .BlogSideWidget-item:hover {
+  background: var(--nl-surface-2);
+  color: var(--nl-link);
+}
+
+// The blog sidebar already provides its own card. The forum navigation inside
+// it should not draw a second card frame.
+.App .BlogSideWidget .IndexPage-nav.sideNav {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+// Core turns side navigation horizontal at tablet width. Inside the narrow
+// blog widget that becomes a cramped sideways scroller; keep it stacked.
+@media @tablet {
+  .App .BlogForumNav .sideNav {
+    padding: 0;
+    white-space: normal;
+    overflow: visible;
+  }
+
+  .App .BlogForumNav .sideNav:after {
+    content: none;
+  }
+
+  .App .BlogForumNav .sideNav > ul > li,
+  .App .BlogForumNav .sideNav .Dropdown-menu > li {
+    display: block;
+    margin: 0 0 2px;
+  }
+}
+
+// On phones the blog navigation is moved into the header drawer. Keep the
+// fixed title control alive, but remove the sidebar widget's empty frame.
+@media @phone {
+  .App .BlogForumNav {
+    height: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .App .BlogForumNav > h3 {
+    display: none;
+  }
+
+  .App .BlogForumNav .sideNav {
+    height: 0;
+    min-height: 0;
+  }
+}
+
+.App .BlogSideWidget .sideNav li.active {
+  background: transparent !important;
+}
+
+.App .BlogSideWidget .sideNav li.active > a,
+.App .BlogSideWidget .sideNav li.active > a:hover {
+  background: transparent !important;
+}
+
+// ── Chat ────────────────────────────────────────────────────────────────────
+// Chat has its own sidebar/columns, so it does not need the shell sidebar
+// gutter. Let its page fill the content window instead of a 100vh document.
+@media @tablet-up {
+  .App:has(.ChatPage) .App-content {
+    right: 0;
+    bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .App:has(.ChatPage) .App-content > #content {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .App:has(.ChatPage) #content > .Page,
+  .App:has(.ChatPage) .ChatPage {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100% !important;
+  }
+
+  .App:has(.ChatPage) .ChatPage-main {
+    min-height: 0;
+  }
+}
+
+// Chat runs to the bottom of the window; it does not render a shell footer.
+.App:has(.ChatPage) .App-footer,
+.App:has(.ChatPage) #footer {
+  display: none;
+}
+
+// The chat composer's fullscreen mode lives inside the content window's
+// stacking context, so the shell header/footer would paint over it. Fullscreen
+// means just the composer: remove the shell chrome while it is open.
+html.ChatComposerFront:has(#composer .Composer.fullScreen) {
+  .App-header,
+  .App-footer,
+  #footer,
+  .Page-sidebar,
+  .MobileTab {
+    display: none !important;
+  }
+}
+
+// ── Wiki ────────────────────────────────────────────────────────────────────
+// The wiki contents rail is sticky, but the stock page content has
+// overflow: hidden, which disables sticky. Let it stick inside .App-content
+// and keep it inside the visible part of the window.
+.LinkRobinsWiki-page .Page-content {
+  overflow: visible;
+  padding-top: 24px;
+}
+
+@media @phone {
+  .LinkRobinsWiki-page .Page-content {
+    padding-top: 16px;
+  }
+}
+
+@media @tablet-up {
+  .App .LinkRobinsWiki-tocRail {
+    top: 12px;
+    max-height: calc(100dvh - var(--nl-header-height) - var(--nl-footer-height) - 48px);
+  }
+}
+
+@media @phone {
+  .App .LinkRobinsWiki-mobileToc.is-pinned .LinkRobinsWiki-mobileToc-inner {
+    z-index: calc(var(--zindex-header) - 1);
+  }
+}
+
+// Pages/blog/chat have no shell sidebar. Their content window should sit with
+// the same gutter on both sides instead of the 8px/14px offset used by the
+// sidebar layout.
+@media @tablet-up {
+  .App--page .App-content,
+  .App.BlogOverviewPage .App-content,
+  .App.BlogItemPage .App-content,
+  .App:has(.ChatPage) .App-content {
+    margin-left: 8px;
+    margin-right: 8px;
+  }
+}
+
+// ── Pages ───────────────────────────────────────────────────────────────────
+// Static pages do not use the shell sidebar; let their window use the space
+// and centre the page hero copy.
+@media @tablet-up {
+  .App.App--page .App-content {
+    right: 0;
+  }
+}
+
+.PagePage .Page-hero .Hero .container,
+.PagePage .Page-hero .Hero .containerNarrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+// ── Categories ──────────────────────────────────────────────────────────────
+// The category list starts immediately under the hero. Give the container a
+// little air so the first coloured row does not touch the hero edge.
+@media @tablet-up {
+  .CategoriesPage .Page-container.container {
+    padding-top: 24px;
+  }
+}
+
+// The profile-cover extension paints `--background-image` on `.UserCard`.
+// The shell hero resets the background image, so restore the cover (with the
+// theme's gradient as a fallback for profiles without one).
+.App .UserCard {
+  background-image: var(
+    --background-image,
+    radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--nl-accent) 17%, transparent), transparent 42%),
+    linear-gradient(135deg, var(--nl-surface) 0%, color-mix(in srgb, var(--nl-accent-soft) 55%, var(--nl-surface)) 100%)
+  );
+  background-position: var(--background-position, center);
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+// ── User profile ────────────────────────────────────────────────────────────
+// On phones the profile navigation moves into the header dropdown. The nav
+// itself only leaves an empty white frame behind; neutralise the frame while
+// keeping the fixed title control visible in the header.
+@media @phone {
+  .UserPage-nav {
+    height: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+}
+
+// ── Badges ──────────────────────────────────────────────────────────────────
+// The badges page starts right under the hero; give the grid some breathing
+// room and keep its action control on the same pill style as load-more.
+.BadgesList {
+  padding-top: 24px;
+}
+
+.BadgesList-header .Button {
+  height: 36px;
+  padding-inline: 14px;
+  border: 1px solid var(--nl-border);
+  border-radius: var(--nl-radius-pill);
+  background: var(--nl-surface);
+  color: var(--nl-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.BadgesList-header .Button:hover {
+  background: var(--nl-surface-2);
+  color: var(--nl-link);
+}
+
+@media @phone {
+  .BadgesList {
+    padding-top: 16px;
+  }
+}

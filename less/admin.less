@@ -1,0 +1,218 @@
+// NewLife admin skin.
+
+// The admin frontend gets the same --newlife-* values as the forum via
+// extend.php. Map core's accent variables onto them so buttons, links, tabs,
+// switches and native controls use the configured NewLife accent instead of
+// core's default teal/green.
+html[data-theme] {
+  --primary-color: var(--newlife-accent, #969696);
+  --secondary-color: color-mix(in srgb, var(--newlife-accent, #969696) 78%, #000);
+  --link-color: var(--newlife-accent, #969696);
+  --header-color: var(--newlife-accent, #969696);
+
+  --switch-on-color: var(--newlife-accent, #969696);
+
+  --button-primary-bg: var(--newlife-accent, #969696);
+  --button-primary-color: var(--newlife-accent-contrast, #ffffff);
+  --button-primary-bg-hover: color-mix(in srgb, var(--newlife-accent, #969696) 78%, #000);
+  --button-primary-bg-active: color-mix(in srgb, var(--newlife-accent, #969696) 78%, #000);
+  --button-primary-bg-disabled: var(--newlife-accent, #969696);
+}
+
+html[data-theme] .on.Checkbox--switch .Checkbox-display {
+  background: var(--newlife-accent, #969696);
+}
+
+html[data-theme] .on .Checkbox-display {
+  color: var(--newlife-accent, #969696);
+}
+
+.NewLifeSettings {
+  .Form-group {
+    max-width: 720px;
+  }
+}
+
+// The NewLife extension settings use core's tabbed extension page, dressed as
+// a stack of feed2forum-style cards: a quiet shell, one card per section, and
+// a compact tab bar above them.
+.stezkoy-newlife-theme-Page {
+  .ExtensionPage-tabs {
+    margin-top: 22px;
+  }
+
+  .ExtensionPage-tabs .Tabs-nav {
+    gap: 6px;
+    padding: 0;
+    border-bottom: 1px solid var(--control-bg);
+  }
+
+  .ExtensionPage-tabs .Tabs-nav > .Button {
+    padding: 10px 16px;
+    border-radius: 10px 10px 0 0;
+    border-bottom-width: 2px;
+  }
+
+  .ExtensionPage-tabs .Tabs-content {
+    padding-top: 20px;
+  }
+
+  .ExtensionPage-settings {
+    margin-top: 0;
+    padding: 0;
+  }
+
+  .ExtensionPage-settings > .container {
+    width: auto;
+    padding: 0;
+    margin: 0;
+  }
+
+  // Outer shell, as on the feed2forum settings page: one quiet card holding
+  // a stack of white section cards.
+  .AdminPage-settingsForm--sectioned {
+    --gap: 0;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    background: var(--control-bg);
+    box-shadow: 0 2px 4px var(--shadow-color);
+  }
+
+  .SettingsSection {
+    --settings-section-body-max-width: 760px;
+    gap: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 0;
+    border-radius: var(--border-radius);
+    background: var(--body-bg);
+    box-shadow: 0 1px 3px var(--shadow-color);
+  }
+
+  .SettingsSection:last-of-type {
+    margin-bottom: 0;
+  }
+
+  // Core makes the save bar sticky; keep it on the outer card's colour instead
+  // of flashing a white strip over the section stack.
+  .AdminPage-settingsForm--sectioned > .Form-body > .Form-controls {
+    margin-top: 0;
+    padding: 20px 0 0;
+    border-top: 0;
+    background: var(--control-bg);
+  }
+
+  .SettingsSection-header {
+    max-width: 760px;
+  }
+
+  .SettingsSection-title {
+    color: var(--primary-color);
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .SettingsSection-description {
+    margin-top: 5px;
+    color: var(--muted-color);
+  }
+
+  .SettingsSection-body {
+    max-width: 760px;
+    gap: 16px;
+  }
+
+  .SettingsSection .Form-group {
+    width: 100%;
+    max-width: 760px;
+    margin-bottom: 0;
+  }
+
+  .SettingsSection .FormControl,
+  .SettingsSection .ColorInput {
+    max-width: 420px;
+  }
+
+  // The colour swatch is absolutely positioned inside the wrapper. Keep the
+  // text field at the wrapper's width and reserve room for the swatch, so the
+  // two never overlap.
+  .SettingsSection .ColorInput .FormControl {
+    padding-inline-end: 38px;
+  }
+
+  .SettingsSection .helpText {
+    margin: 4px 0 0;
+  }
+
+  .Form-controls {
+    margin-top: 20px;
+  }
+
+  .ColorInput-preview {
+    border-radius: 8px;
+  }
+}
+
+// The core Appearance colours stay visible but are disabled: NewLife owns the
+// palette, and the help text points to the theme's own Colour tab.
+.AppearancePage-colors-disabled {
+  .helpText {
+    margin: 0 0 10px;
+  }
+
+  .ColorInput {
+    opacity: 0.65;
+  }
+}
+
+.NewLife-footerLinksEditor {
+  .NewLife-footerLinksRows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 760px;
+    margin: 10px 0;
+  }
+
+  .NewLife-footerLinksRow {
+    display: grid;
+    grid-template-columns: minmax(150px, 1fr) minmax(220px, 1.5fr) auto;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .NewLife-footerLinksRow .FormControl {
+    width: 100%;
+    max-width: none;
+  }
+
+  .NewLife-footerLinksRemove {
+    color: var(--muted-color);
+  }
+
+  .NewLife-footerLinksRemove:hover {
+    color: var(--alert-error-color);
+  }
+
+  .NewLife-footerLinksAdd {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .NewLife-footerLinksEmpty {
+    margin: 0;
+  }
+}
+
+@media @phone {
+  .NewLife-footerLinksEditor .NewLife-footerLinksRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .NewLife-footerLinksEditor .NewLife-footerLinksRow .FormControl:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

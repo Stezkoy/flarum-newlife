@@ -1,0 +1,456 @@
+// ── Discussion page ─────────────────────────────────────────────────────────
+
+// The discussion hero is a centred introduction. Its badge row and title share
+// one flexible line so long titles wrap without leaving the title off-centre.
+.DiscussionPage .Page-hero .Hero {
+  text-align: center;
+}
+
+.DiscussionHero-items {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.DiscussionHero-items > li {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.DiscussionHero-title {
+  overflow-wrap: anywhere;
+}
+
+.DiscussionHero-badges {
+  margin-inline-end: 0;
+  margin-bottom: 0;
+}
+
+// Core adds a trailing gap to hero badges and coloured tags; the NewLife hero
+// centres its items itself, so remove those margins.
+.DiscussionHero .badges {
+  margin-inline-end: 0;
+}
+
+.DiscussionHero .TagsLabel .TagLabel.colored,
+.DiscussionHero .TagsLabel .TagLabel--colored {
+  margin-right: 0;
+}
+
+// Admin-provided SVG behind the hero content. It is purely decorative and
+// never receives pointer events.
+.NewLife-heroDecor {
+  position: absolute;
+  z-index: 0;
+  top: -12%;
+  inset-inline-end: -3%;
+  width: ~"min(520px, 52%)";
+  height: 124%;
+  color: var(--nl-accent);
+  opacity: 0.78;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 38%);
+}
+
+.NewLife-heroDecor svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.DiscussionPage .Page-hero .Hero > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.DiscussionPage {
+  .Page-content {
+    padding: 0;
+    // Badge tooltips are positioned inside the post header and must be able
+    // to escape the content card towards the hero.
+    overflow: visible;
+  }
+
+  .DiscussionPage-stream {
+    padding: 0 clamp(18px, 2.8vw, 34px) 10px;
+  }
+
+  .PostStream {
+    margin: 0;
+  }
+
+  .PostStream-item {
+    border-bottom: 1px solid var(--nl-border);
+  }
+
+  .PostStream-item:last-child {
+    border-bottom: 0;
+  }
+
+  .Post {
+    padding: 24px 0;
+    border-radius: 0;
+  }
+
+  .Post:first-child {
+    padding-top: 18px;
+  }
+
+  .CommentPost .Post-container {
+    gap: 14px;
+  }
+
+  .Post-header {
+    margin-bottom: 10px;
+  }
+
+  .Post-header .PostUser .Avatar {
+    width: 36px;
+    height: 36px;
+    margin-inline-end: 9px;
+    border: 2px solid var(--nl-surface);
+    box-shadow: 0 0 0 1px var(--nl-border);
+  }
+
+  .PostUser-name,
+  .PostUser-name a {
+    color: var(--nl-heading);
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .Post-header,
+  .Post-header a {
+    color: var(--nl-muted);
+  }
+
+  // The bookmarks post action sits in the post header. Keep it on the same
+  // muted text colour as the dropdown toggle, including the bookmarked state.
+  .Post-header .Button--bookmark-post,
+  .Post-header .Button--bookmark-post.Button--bookmarked {
+    color: var(--nl-muted);
+  }
+
+  .Post-header .Button--bookmark-post:hover {
+    color: var(--nl-link);
+  }
+
+  .Post-body {
+    color: var(--nl-text);
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  .Post-body a {
+    border-bottom-color: color-mix(in srgb, var(--nl-accent) 35%, transparent);
+    color: var(--nl-link);
+    font-weight: 700;
+  }
+
+  .Post-body a:hover {
+    border-bottom-color: var(--nl-link);
+  }
+
+  .Post-body blockquote {
+    border: 0;
+    border-inline-start: 3px solid var(--nl-accent);
+    border-radius: 0 var(--nl-radius-sm) var(--nl-radius-sm) 0;
+    background: var(--nl-surface-2);
+    color: var(--nl-muted);
+  }
+
+  .Post-actions {
+    color: var(--nl-muted);
+  }
+
+  .Post-actions .Button {
+    border-radius: var(--nl-radius-pill);
+    color: var(--nl-muted);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .Post-actions .Button:hover {
+    background: var(--nl-surface-2);
+    color: var(--nl-link);
+  }
+
+  // The reactions extension injects a bare SVG button with its own padding.
+  // Make it a normal post action pill and tint the icon with the theme. The
+  // declarations are important because the extension ships its own
+  // `.Reactions .Reactions--ShowReactions` rule and also has a footer variant.
+  .Post-actions .Reactions--ShowReactions,
+  .Post-header .Reactions--ShowReactions,
+  .Post-footer .Reactions--ShowReactions {
+    height: 36px !important;
+    padding: 8px 13px !important;
+    margin-top: 0 !important;
+    float: none !important;
+    color: var(--nl-muted) !important;
+    vertical-align: middle;
+  }
+
+  .Post-actions .Reactions--ShowReactions .button-react,
+  .Post-header .Reactions--ShowReactions .button-react,
+  .Post-footer .Reactions--ShowReactions .button-react {
+    display: block !important;
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  .Post-actions .Reactions--ShowReactions .button-react path,
+  .Post-actions .Reactions--ShowReactions .button-react polygon,
+  .Post-header .Reactions--ShowReactions .button-react path,
+  .Post-header .Reactions--ShowReactions .button-react polygon,
+  .Post-footer .Reactions--ShowReactions .button-react path,
+  .Post-footer .Reactions--ShowReactions .button-react polygon {
+    fill: currentColor !important;
+  }
+
+  .Post-footer {
+    margin-top: 10px;
+  }
+
+  .PostEdited {
+    color: var(--nl-muted-2);
+    font-size: 11px;
+  }
+
+  .PostStream-loadMore .Button,
+  .PostStream .LoadMore .Button {
+    height: 38px;
+    border-radius: var(--nl-radius-pill);
+    background: var(--nl-surface-2);
+    color: var(--nl-muted);
+    font-weight: 700;
+  }
+}
+
+// The post stream is a white card on the tinted window, like an article body
+// on mascloud. The discussion hero above it is its own white card.
+@media @tablet-up {
+  .DiscussionPage .Page-content {
+    border: 1px solid var(--nl-border);
+    border-radius: 18px;
+    background: var(--nl-surface);
+    box-shadow: var(--nl-shadow-sm);
+  }
+}
+
+// A reply composer that feels like a NewLife card.
+.Composer {
+  .Composer-body,
+  .Composer-content {
+    border-color: var(--nl-border);
+  }
+}
+
+.Composer .TextEditor {
+  border-radius: var(--nl-radius);
+}
+
+.Composer .TextEditor-editor,
+.Composer .TextEditor-editor:focus {
+  box-sizing: border-box;
+  // The left inset clears the rounded corner; the top stays at 0 so Flarum's
+  // composer height calculation can fit the editor above the action bar.
+  padding: 0 16px 14px;
+  border-radius: var(--nl-radius);
+  background: var(--nl-surface);
+}
+
+// The full-screen composer has no action bar under the shell footer, so it
+// keeps the original breathing room above the placeholder.
+.Composer.fullScreen .TextEditor-editor {
+  padding-top: 14px;
+}
+
+// The core active composer uses a 2px primary-colour ring as a glow. NewLife
+// keeps the shape but uses a neutral border and compact shadow.
+@media @tablet-up {
+  .Composer.active:not(.fullScreen) {
+    box-shadow: var(--nl-shadow) !important;
+    border: 1px solid var(--nl-border);
+  }
+}
+
+// ── Discussion pane on the left ─────────────────────────────────────────────
+// Core's slide-over stays on the left. When pinned it shrinks the content
+// window instead of covering the right-hand sidebar.
+@media @tablet-up {
+  .App .DiscussionListPane {
+    position: fixed;
+    inset-inline-start: calc(~"-6px - var(--pane-width)");
+    inset-inline-end: auto;
+    top: var(--nl-header-height);
+    bottom: var(--nl-footer-height);
+    height: auto;
+    padding-bottom: 16px;
+    border-top: 0;
+    border-radius: 0 var(--nl-radius-lg) var(--nl-radius-lg) 0;
+    background: var(--nl-surface);
+    box-shadow: 2px 0 8px color-mix(in srgb, var(--nl-shadow) 70%, transparent);
+    transition: inset-inline-start 0.22s ease;
+  }
+
+  .paneShowing .DiscussionListPane {
+    inset-inline-start: 0;
+  }
+
+  .DiscussionListPane .DiscussionList {
+    padding: 10px;
+  }
+
+  .DiscussionListPane .DiscussionList-discussions > li {
+    margin: 0 0 8px;
+  }
+
+  .DiscussionListPane .DiscussionList-discussions > li:last-child {
+    margin-bottom: 0;
+  }
+
+  .DiscussionListPane .DiscussionListItem {
+    margin: 0;
+    border: 1px solid var(--nl-border);
+    border-radius: 12px;
+    background: var(--nl-surface);
+    box-shadow: var(--nl-shadow-sm);
+  }
+
+  .DiscussionListPane .DiscussionListItem-content {
+    padding: 14px 16px;
+  }
+
+  .DiscussionListPane .DiscussionListItem-title {
+    font-size: 13px;
+  }
+}
+
+@media @desktop-hd {
+  .hasPane.panePinned .DiscussionListPane {
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+    transition: none;
+  }
+
+  // The fixed window moves with the pane; the shell bars stay put.
+  .hasPane.panePinned .App-content {
+    left: var(--pane-width);
+    margin-inline-start: 8px;
+  }
+
+  .hasPane.panePinned .App-footer {
+    margin-inline-start: 0;
+  }
+
+  .hasPane.panePinned .App-header .container {
+    max-width: none;
+  }
+
+  .hasPane.panePinned .App-header .Header-navigation {
+    position: absolute;
+    width: 38px;
+  }
+
+  .hasPane.panePinned .App-composer {
+    inset-inline-start: var(--pane-width);
+  }
+}
+
+@media @phone {
+  .DiscussionPage .Page-content {
+    padding: 0;
+  }
+
+  .DiscussionPage .Page-hero .Hero {
+    width: calc(100% - 30px);
+    margin: 10px auto 0;
+  }
+
+  .DiscussionPage .DiscussionPage-stream {
+    padding: 0 14px;
+  }
+
+  .DiscussionPage .Post {
+    padding: 18px 0;
+  }
+
+  .DiscussionPage .Post-body {
+    font-size: 15px;
+  }
+
+  .NewLife-heroDecor {
+    width: 74%;
+    inset-inline-end: -18%;
+    opacity: 0.42;
+  }
+}
+
+// fof/reactions can render its trigger in different post layouts. Keep the
+// themed pill even if the button is outside the usual .DiscussionPage tree;
+// the raw SVG still carries fill="#667c99", but this rule overrides it.
+.Post-actions .Reactions--ShowReactions,
+.Post-header .Reactions--ShowReactions,
+.Post-footer .Reactions--ShowReactions,
+.Reactions--ShowReactions {
+  height: 36px !important;
+  padding: 8px 13px !important;
+  margin-top: 0 !important;
+  float: none !important;
+  color: var(--nl-muted) !important;
+  vertical-align: middle;
+}
+
+.Reactions--ShowReactions .button-react {
+  display: block !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.Reactions--ShowReactions .button-react path,
+.Reactions--ShowReactions .button-react polygon,
+.Reactions--ShowReactions .button-react circle {
+  fill: currentColor !important;
+}
+
+// The base reaction colour is important, so the normal post-action hover needs
+// the same weight and a higher specificity than the scoped base rule.
+.DiscussionPage .Post-actions .Reactions--ShowReactions:hover,
+.DiscussionPage .Post-header .Reactions--ShowReactions:hover,
+.DiscussionPage .Post-footer .Reactions--ShowReactions:hover,
+.Post-actions .Reactions--ShowReactions:hover,
+.Post-header .Reactions--ShowReactions:hover,
+.Post-footer .Reactions--ShowReactions:hover,
+.Reactions--ShowReactions:hover,
+.Reactions--ShowReactions:focus-visible {
+  color: var(--nl-link) !important;
+}
+
+// Code blocks also render inside profile activity, blog comments and other
+// .Post-body containers outside the discussion page. Keep the same NewLife
+// surface and monospace font everywhere.
+.Post-body code {
+  border-radius: 6px;
+  background: var(--nl-surface-2);
+  color: var(--nl-text);
+  font-family: var(--nl-font-mono);
+}
+
+.Post-body pre {
+  border-radius: var(--nl-radius);
+  background: var(--nl-surface-2);
+  color: var(--nl-text);
+}
+
+.Post-body pre code {
+  background: transparent;
+}

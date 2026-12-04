@@ -1,0 +1,189 @@
+// NewLife design tokens. The palette is intentionally easy to retune: every
+// component reads these variables, and the core Flarum variables are mapped
+// onto them below.
+:root {
+  // The admin setting writes --newlife-accent / --newlife-accent-contrast into
+  // the document head. The rest of the palette is derived from it.
+  --nl-accent: var(--newlife-accent, #969696);
+  --nl-accent-strong: color-mix(in srgb, var(--nl-accent) 78%, #000);
+  --nl-accent-soft: color-mix(in srgb, var(--nl-accent) 9%, #fff);
+  --nl-accent-contrast: var(--newlife-accent-contrast, #ffffff);
+
+  --nl-bg: var(--newlife-bg-light, #f7f7f7);
+  --nl-bg-deep: var(--newlife-bg-deep-light, #ededed);
+  --nl-surface: var(--newlife-surface-light, #ffffff);
+  --nl-surface-2: var(--newlife-surface2-light, #ededed);
+  --nl-surface-3: color-mix(in srgb, var(--nl-surface-2) 95%, var(--nl-text));
+
+  --nl-text: var(--newlife-text-light, #111111);
+  --nl-heading: var(--nl-text);
+  --nl-muted: var(--newlife-muted-light, #808080);
+  --nl-muted-2: #aaaaaa;
+  --nl-border: var(--newlife-border-light, #e6e6e6);
+  --nl-border-strong: color-mix(in srgb, var(--nl-border) 85%, var(--nl-text));
+
+  --nl-link: var(--nl-accent);
+  --nl-link-hover: var(--nl-accent-strong);
+
+  --nl-shadow: var(--newlife-shadow-light, 0 4px 10px rgba(0, 0, 0, 0.08));
+  --nl-shadow-sm: var(--newlife-shadow-sm-light, 0 2px 5px rgba(0, 0, 0, 0.06));
+
+  --nl-radius: var(--newlife-radius, 16px);
+  --nl-radius-sm: ~"max(6px, calc(var(--nl-radius) - 6px))";
+  --nl-radius-lg: ~"calc(var(--nl-radius) + 6px)";
+  --nl-radius-pill: 999px;
+
+  --nl-font: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --nl-font-mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --nl-header-height: 52px;
+  --nl-footer-height: 48px;
+  --nl-sidebar-width: var(--newlife-sidebar-width, 300px);
+  --nl-sidebar-padding: var(--newlife-sidebar-padding, 16px);
+  --nl-left-sidebar-width: var(--newlife-left-sidebar-width, 240px);
+  --nl-left-sidebar-padding: var(--newlife-left-sidebar-padding, 16px);
+  --nl-content-padding: var(--newlife-content-padding, 24px);
+  --nl-content-max: var(--newlife-content-max, 1100px);
+  --nl-page-gap: 28px;
+}
+
+[data-theme^='light'] {
+  --nl-bg: var(--newlife-bg-light, #f7f7f7);
+  --nl-bg-deep: var(--newlife-bg-deep-light, #ededed);
+  --nl-surface: var(--newlife-surface-light, #ffffff);
+  --nl-surface-2: var(--newlife-surface2-light, #ededed);
+  --nl-surface-3: color-mix(in srgb, var(--nl-surface-2) 95%, var(--nl-text));
+  --nl-text: var(--newlife-text-light, #111111);
+  --nl-heading: var(--nl-text);
+  --nl-muted: var(--newlife-muted-light, #808080);
+  --nl-muted-2: #aaaaaa;
+  --nl-border: var(--newlife-border-light, #e6e6e6);
+  --nl-border-strong: color-mix(in srgb, var(--nl-border) 85%, var(--nl-text));
+  --nl-link: var(--nl-accent);
+  --nl-link-hover: var(--nl-accent-strong);
+  --nl-shadow: var(--newlife-shadow-light, 0 4px 10px rgba(0, 0, 0, 0.08));
+  --nl-shadow-sm: var(--newlife-shadow-sm-light, 0 2px 5px rgba(0, 0, 0, 0.06));
+}
+
+[data-theme^='dark'] {
+  --nl-accent: var(--newlife-accent, #969696);
+  --nl-accent-strong: color-mix(in srgb, var(--nl-accent) 55%, #fff);
+  --nl-accent-soft: color-mix(in srgb, var(--nl-accent) 18%, var(--nl-surface));
+  --nl-accent-contrast: var(--newlife-accent-contrast, #ffffff);
+
+  --nl-bg: var(--newlife-bg-dark, #1a1a1a);
+  --nl-bg-deep: var(--newlife-bg-deep-dark, #141414);
+  --nl-surface: var(--newlife-surface-dark, #212121);
+  --nl-surface-2: var(--newlife-surface2-dark, #262626);
+  --nl-surface-3: color-mix(in srgb, var(--nl-surface-2) 95%, var(--nl-text));
+
+  --nl-text: var(--newlife-text-dark, #dddddd);
+  --nl-heading: #ffffff;
+  --nl-muted: var(--newlife-muted-dark, #999999);
+  --nl-muted-2: #777777;
+  --nl-border: var(--newlife-border-dark, #333333);
+  --nl-border-strong: color-mix(in srgb, var(--nl-border) 85%, var(--nl-text));
+
+  --nl-link: color-mix(in srgb, var(--nl-accent) 55%, #fff);
+  --nl-link-hover: color-mix(in srgb, var(--nl-accent) 35%, #fff);
+
+  --nl-shadow: var(--newlife-shadow-dark, 0 4px 10px rgba(0, 0, 0, 0.35));
+  --nl-shadow-sm: var(--newlife-shadow-sm-dark, 0 2px 5px rgba(0, 0, 0, 0.25));
+
+  // Core's dark active button is nearly black; use a surface tone instead.
+  --button-bg-active: #171717;
+}
+
+// Map Flarum's own variables onto the NewLife palette. These rules come after
+// core's own :root/[data-theme] blocks in the compiled forum.css.
+[data-theme^='light'],
+[data-theme^='dark'] {
+  --body-bg: var(--nl-bg);
+  --body-bg-shaded: var(--nl-bg-deep);
+  --body-bg-light: var(--nl-surface);
+  --body-bg-faded: color-mix(in srgb, var(--nl-bg) 93%, transparent);
+
+  --text-color: var(--nl-text);
+  --heading-color: var(--nl-heading);
+  --muted-color: var(--nl-muted);
+  --muted-more-color: var(--nl-muted-2);
+
+  --control-bg: var(--nl-surface-2);
+  --control-bg-light: color-mix(in srgb, var(--nl-surface-2) 65%, var(--nl-surface));
+  --control-bg-shaded: var(--nl-surface-3);
+  --control-color: var(--nl-muted);
+  --control-body-bg-mix: color-mix(in srgb, var(--nl-surface-2) 55%, var(--nl-surface));
+
+  --primary-color: var(--nl-accent);
+  --secondary-color: var(--nl-accent-strong);
+  --link-color: var(--nl-link);
+
+  --button-primary-bg: var(--nl-accent);
+  --button-primary-color: var(--nl-accent-contrast);
+  --button-primary-bg-hover: var(--nl-accent-strong);
+  --button-primary-bg-active: var(--nl-accent-strong);
+  --button-primary-bg-disabled: var(--nl-accent);
+
+  --switch-on-color: var(--nl-accent);
+
+  --header-bg: var(--nl-surface);
+  --header-color: var(--nl-accent);
+  --header-control-bg: var(--nl-surface-2);
+  --header-control-color: var(--nl-muted);
+
+  --hero-bg: var(--nl-surface);
+  --hero-color: var(--nl-text);
+
+  --border-radius: 12px;
+  --discussion-content-max-width: 100ch;
+  --post-font-size: 16px;
+}
+
+// Core paints checked switches green. Use the NewLife accent for both the
+// switch track and the checked state of regular checkboxes.
+html[data-theme] .on.Checkbox--switch .Checkbox-display {
+  background: var(--nl-accent);
+}
+
+html[data-theme] .on .Checkbox-display {
+  color: var(--nl-accent);
+}
+
+// High-contrast schemes. The muted colours move towards the text colour:
+// darker on light, brighter on dark, so secondary labels stay readable.
+[data-theme='light-hc'] {
+  --nl-muted: color-mix(in srgb, var(--nl-text) 65%, var(--nl-bg));
+  --nl-muted-2: var(--newlife-hc-muted-light, #555555);
+  --muted-color: var(--nl-muted);
+  --muted-more-color: var(--nl-muted-2);
+}
+
+[data-theme='dark-hc'] {
+  --nl-muted: color-mix(in srgb, var(--nl-text) 75%, var(--nl-bg));
+  --nl-muted-2: var(--newlife-hc-muted-dark, #d0d0d0);
+  --muted-color: var(--nl-muted);
+  --muted-more-color: var(--nl-muted-2);
+}
+
+:root {
+  --header-height: var(--nl-header-height);
+  --header-height-phone: 52px;
+  --container-hd: 1240px;
+  --container-xl: 1360px;
+  --container-xxl: 1520px;
+  --drawer-width: 300px;
+  --pane-width: 380px;
+}
+
+html,
+body {
+  font-family: var(--nl-font);
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: var(--nl-font);
+}

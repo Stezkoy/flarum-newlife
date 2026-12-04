@@ -1,0 +1,41 @@
+# Dependencies
+/vendor/
+js/node_modules/
+composer.lock
+
+# Yarn 4 state (patches/plugins/releases/sdks/versions stay tracked)
+js/.yarn/*
+!js/.yarn/patches/
+!js/.yarn/plugins/
+!js/.yarn/releases/
+!js/.yarn/sdks/
+!js/.yarn/versions/
+js/.pnp.cjs
+js/.pnp.loader.mjs
+
+# Build artifacts
+js/dist-typings/
+/dist/
+*.tar.gz
+
+# Testing
+.phpunit.result.cache
+.phpunit.cache/
+tests/integration/tmp/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.iml
+*.swp

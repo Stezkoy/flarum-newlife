@@ -1,0 +1,586 @@
+// ── Discussion list ─────────────────────────────────────────────────────────
+
+.IndexPage {
+  .Page-content {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  // A short tag page (one or two discussions) is shorter than the card
+  // controls menu. Let the menu escape the content card while it is open,
+  // then restore the clipped corners when it closes.
+  .Page-content:has(.Dropdown.open) {
+    overflow: visible;
+  }
+}
+
+// Tag tiles sit directly under the page toolbar; give them breathing room
+// above without breaking their edge-to-edge bleed on phones.
+.TagTiles {
+  margin-top: var(--newlife-tag-gap, 20px);
+}
+
+.IndexPage-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 24px 0 16px;
+  margin: 0;
+  border-bottom: 0;
+  background: transparent;
+}
+
+.IndexPage-toolbar-view,
+.IndexPage-toolbar-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.IndexPage-toolbar .Button {
+  height: 36px;
+  border: 1px solid var(--nl-border);
+  border-radius: var(--nl-radius-pill);
+  background: var(--nl-surface);
+  color: var(--nl-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.IndexPage-toolbar .Button:hover {
+  background: var(--nl-surface-2);
+  color: var(--nl-link);
+}
+
+.IndexPage-toolbar .Dropdown-toggle {
+  padding-inline: 14px;
+  background: var(--nl-surface);
+  border: 1px solid var(--nl-border);
+}
+
+// Compact Widget adds a stats strip to the index toolbar. Match the existing
+// sorting control: a 36px surface pill with the same border and typography.
+.IndexPage-toolbar .CompactWidget-bar {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--nl-border);
+  border-radius: var(--nl-radius-pill);
+  background: var(--nl-surface);
+  color: var(--nl-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.IndexPage-toolbar .CompactWidget-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+
+.IndexPage-toolbar .CompactWidget-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--nl-muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.IndexPage-toolbar .CompactWidget-toggle.Button {
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--nl-muted);
+}
+
+// The compact widget's online/latest popover is not a Dropdown-menu, but it
+// should share the exact same surface as every other menu.
+.CompactWidget .CompactWidget-expanded,
+.CompactWidget .CompactWidget-onlineWrapper .CompactWidget-expanded {
+  padding: 6px;
+  border: 1px solid var(--nl-border);
+  border-radius: var(--nl-radius);
+  background: var(--nl-surface);
+  box-shadow: var(--nl-shadow);
+  color: var(--nl-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.CompactWidget .CompactWidget-expandedLabel {
+  color: var(--nl-muted);
+}
+
+.CompactWidget .CompactWidget-expandedUser {
+  border-radius: var(--nl-radius-sm);
+  color: var(--nl-text);
+  font-weight: 600;
+}
+
+.CompactWidget .CompactWidget-expandedUser:hover {
+  background: var(--nl-surface-2);
+  color: var(--nl-link);
+}
+
+.CompactWidget .CompactWidget-expandedUser--summary:not(:first-child) {
+  border-top-color: var(--nl-border);
+}
+
+// The mobile variant lives above the toolbar, not inside it.
+.CompactWidget--mobile {
+  height: auto;
+}
+
+.CompactWidget--mobile .CompactWidget-bar {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--nl-border);
+  border-radius: var(--nl-radius-pill);
+  background: var(--nl-surface);
+  color: var(--nl-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.CompactWidget--mobile .CompactWidget-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 4px 8px;
+  width: 100%;
+}
+
+.CompactWidget--mobile .CompactWidget-onlineWrapper,
+.CompactWidget--mobile .CompactWidget-stat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  color: var(--nl-muted);
+  font-weight: 700;
+}
+
+.CompactWidget--mobile .CompactWidget-toggle.Button {
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--nl-muted);
+}
+
+// The index pagination control follows the toolbar's white pill language.
+.DiscussionList-loadMore .Button,
+.PostList-loadMore .Button {
+  height: 36px;
+  padding-inline: 14px;
+  border: 1px solid var(--nl-border);
+  border-radius: var(--nl-radius-pill);
+  background: var(--nl-surface);
+  color: var(--nl-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.DiscussionList-loadMore .Button:hover,
+.PostList-loadMore .Button:hover {
+  background: var(--nl-surface-2);
+  color: var(--nl-link);
+}
+
+.DiscussionList {
+  display: block;
+  margin: 0;
+  padding: 18px 0 0;
+  list-style: none;
+}
+
+.DiscussionListItem {
+  position: relative;
+  z-index: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--nl-border);
+  border-radius: 18px;
+  background: var(--nl-surface);
+  box-shadow: var(--nl-shadow-sm);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+// The controls menu is an absolutely positioned child of the card. Lift the
+// open card above its neighbours so the menu is not painted under the next
+// discussion.
+.DiscussionListItem:has(.DiscussionListItem-controls.open) {
+  z-index: 20;
+}
+
+.DiscussionListItem:last-child {
+  border-bottom: 1px solid var(--nl-border);
+}
+
+// Flarum wraps every card in a classless <li>. That wrapper is the flex/grid
+// item, so the gap has to live there, not on `.DiscussionListItem`.
+.IndexPage .DiscussionList-discussions > li,
+.UserPage .DiscussionList-discussions > li {
+  margin: 0 0 12px;
+}
+
+.IndexPage .DiscussionList-discussions > li:last-child,
+.UserPage .DiscussionList-discussions > li:last-child {
+  margin-bottom: 0;
+}
+
+// The moderation dropdown is absolutely positioned in the card's top-right
+// corner. Reserve room for it so the reply counter is not underneath the
+// three-dot button.
+@media @tablet-up {
+  .DiscussionListItem-stats {
+    position: static;
+    top: auto;
+    inset-inline-end: auto;
+  }
+
+  .DiscussionListItem:has(> .DiscussionListItem-controls) .DiscussionListItem-content {
+    padding-inline-end: 62px;
+  }
+
+  // The reply count grows with its label width, so anchoring it from the right
+  // keeps its right edge stable. The views pill below can then share the exact
+  // same edge for short and long counters alike.
+  .IndexPage .DiscussionListItem-content .DiscussionListItem-count,
+  .UserPage .DiscussionListItem-content .DiscussionListItem-count {
+    position: absolute;
+    top: 22px;
+    right: 16px;
+    z-index: 2;
+  }
+
+  .IndexPage .DiscussionListItem:has(> .DiscussionListItem-controls) .DiscussionListItem-content .DiscussionListItem-count,
+  .UserPage .DiscussionListItem:has(> .DiscussionListItem-controls) .DiscussionListItem-content .DiscussionListItem-count {
+    right: 59px;
+  }
+
+  // The discussion-views extension injects its own absolute counter. Put it in
+  // the same pill language as the reply count, just underneath it.
+  .DiscussionListItem-content .item-discussion-views {
+    position: absolute;
+    top: 56px;
+    right: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: auto;
+    height: 28px;
+    padding: 0 9px;
+    border: 0;
+    border-radius: var(--nl-radius-pill);
+    background: var(--nl-surface-2);
+    color: var(--nl-muted);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .DiscussionListItem-content .item-discussion-views .icon {
+    margin: 0;
+    font-size: 12px;
+  }
+
+  // Cards with moderation controls reserve 62px on the right; the reply count
+  // sits left of that reserved strip. Keep the views pill on the same right
+  // edge instead of leaving it under the three-dot button.
+  .DiscussionListItem:has(> .DiscussionListItem-controls) .item-discussion-views {
+    right: 59px;
+  }
+}
+
+.DiscussionListItem:hover {
+  border-color: color-mix(in srgb, var(--nl-accent) 45%, var(--nl-border));
+  background: var(--nl-surface);
+  box-shadow: var(--nl-shadow);
+  transform: translateY(-2px);
+}
+
+.DiscussionListItem-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 22px;
+}
+
+.DiscussionListItem .Avatar {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border: 2px solid var(--nl-surface);
+  box-shadow: 0 0 0 1px var(--nl-border);
+}
+
+.DiscussionListItem-main {
+  display: block;
+  min-width: 0;
+  flex: 1;
+  color: inherit;
+}
+
+.DiscussionListItem-main:hover {
+  text-decoration: none;
+}
+
+.DiscussionListItem-main:hover .DiscussionListItem-title {
+  color: var(--nl-link);
+}
+
+.DiscussionListItem-title {
+  margin: 0;
+  color: var(--nl-heading);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.DiscussionListItem-title a {
+  color: inherit;
+}
+
+.DiscussionListItem-title a:hover {
+  color: var(--nl-link);
+}
+
+.DiscussionListItem-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 6px;
+  color: var(--nl-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.DiscussionListItem-info .item-excerpt {
+  flex-basis: 100%;
+  margin: 4px 0 0;
+  color: var(--nl-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.DiscussionListItem-info .username {
+  color: var(--nl-text);
+  font-weight: 700;
+}
+
+.DiscussionListItem-info .item-terminalPost,
+.DiscussionListItem-info .item-lastReply {
+  color: var(--nl-muted-2);
+}
+
+.DiscussionListItem-stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  padding-top: 2px;
+  color: var(--nl-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.DiscussionListItem-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 28px;
+  padding-inline: 9px;
+  border-radius: var(--nl-radius-pill);
+  background: var(--nl-surface-2);
+  color: var(--nl-muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.DiscussionListItem.unread .DiscussionListItem-title {
+  color: var(--nl-accent-strong);
+}
+
+.DiscussionListItem.unread .DiscussionListItem-title::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-end: 7px;
+  border-radius: 50%;
+  background: var(--nl-accent);
+  vertical-align: middle;
+}
+
+// Tags
+.TagsLabel,
+.DiscussionListItem .TagsLabel {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.TagLabel,
+.TagsLabel .TagLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 20px;
+  padding: 1px 8px;
+  border: 0;
+  border-radius: var(--nl-radius-pill);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.TagLabel:hover {
+  text-decoration: none;
+}
+
+// Tags in a discussion card are one connected strip: only the outer ends are
+// rounded, the middle tags stay square and sit flush with their neighbours.
+.DiscussionListItem .TagsLabel {
+  gap: 0;
+}
+
+.DiscussionListItem .TagsLabel .TagLabel {
+  border-radius: 0;
+}
+
+.DiscussionListItem .TagsLabel .TagLabel:first-child {
+  border-radius: var(--nl-radius-pill) 0 0 var(--nl-radius-pill);
+}
+
+.DiscussionListItem .TagsLabel .TagLabel:last-child {
+  border-radius: 0 var(--nl-radius-pill) var(--nl-radius-pill) 0;
+}
+
+.DiscussionListItem .TagsLabel .TagLabel:first-child:last-child {
+  border-radius: var(--nl-radius-pill);
+}
+
+// Core pins tags to the top-right on desktop. In NewLife they belong on their
+// own line under the title, leaving the reply count as the only right-aligned
+// stat.
+@media @desktop-up {
+  .IndexPage .DiscussionListItem-title,
+  .UserPage .DiscussionListItem-title,
+  .DiscussionList--floatingTags .DiscussionListItem-title {
+    margin-inline-end: 0;
+  }
+
+  .IndexPage .DiscussionListItem-info > .item-tags,
+  .UserPage .DiscussionListItem-info > .item-tags,
+  .DiscussionList--floatingTags .DiscussionListItem-info > .item-tags,
+  .IndexPage .DiscussionListItem-info > .item-tags:hover,
+  .UserPage .DiscussionListItem-info > .item-tags:hover,
+  .DiscussionList--floatingTags .DiscussionListItem-info > .item-tags:hover {
+    position: static;
+    flex-basis: 100%;
+    max-width: none;
+    margin: 3px 0 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .IndexPage .DiscussionListItem-content,
+  .UserPage .DiscussionListItem-content {
+    padding: 20px 22px;
+  }
+}
+
+// Between tablet and the desktop breakpoint core still floats the tag label
+// over the card's top-right corner, where it collides with the reply count.
+// Give the tag its own line a little earlier.
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .IndexPage .DiscussionListItem-info > .item-tags,
+  .UserPage .DiscussionListItem-info > .item-tags,
+  .DiscussionList--floatingTags .DiscussionListItem-info > .item-tags,
+  .IndexPage .DiscussionListItem-info > .item-tags:hover,
+  .UserPage .DiscussionListItem-info > .item-tags:hover,
+  .DiscussionList--floatingTags .DiscussionListItem-info > .item-tags:hover {
+    position: static;
+    flex-basis: 100%;
+    max-width: none;
+    margin: 3px 0 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+.TagLabel .TagLabel-icon {
+  font-size: 9px;
+}
+
+// Empty state
+.DiscussionList-empty {
+  padding: 48px 24px;
+  color: var(--nl-muted);
+  text-align: center;
+}
+
+// Hero action button (if a page adds one)
+.IndexPage .Hero .Button--primary {
+  height: 42px;
+  margin-top: 20px;
+  padding-inline: 20px;
+  border-radius: var(--nl-radius-pill);
+  background: var(--nl-accent);
+  color: var(--nl-accent-contrast);
+  font-weight: 800;
+}
+
+@media @phone {
+  .IndexPage .Page-content {
+    padding: 0;
+  }
+
+  .IndexPage-toolbar {
+    padding: 14px 14px;
+  }
+
+  .DiscussionListItem-content {
+    gap: 11px;
+    padding: 15px 14px;
+  }
+
+  .DiscussionListItem .Avatar {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+  }
+
+  .DiscussionListItem-title {
+    font-size: 15px;
+  }
+
+  .DiscussionListItem-stats {
+    display: none;
+  }
+}

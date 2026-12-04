@@ -1,0 +1,115 @@
+stezkoy-newlife-theme:
+  forum:
+    discussions: Обсуждения
+    all_discussions: Все темы
+    tags: Теги
+    scroll_to_top: Наверх
+    scroll_to_bottom: Вниз
+  admin:
+    appearance:
+      colors_help: "Цвета форума настраиваются в теме оформления NewLife: «Расширения → NewLife → Цвета». Поля ниже отключены."
+    settings:
+      tab_colors: Цвета
+      tab_layout: Макет
+      tab_components: Компоненты
+
+      section_accent_label: Акцент
+      section_accent_help: "Основной цвет кнопок, ссылок, активных пунктов и иконок тегов."
+      section_light_label: Светлая тема
+      section_light_help: "Фон оболочки, карточки, текст и границы в светлом оформлении."
+      section_dark_label: Тёмная тема
+      section_dark_help: "Те же поверхности и текст для тёмного оформления."
+      section_contrast_label: Контрастная тема
+      section_contrast_help: "Вторичный текст в режимах высокой контрастности: темнее на светлом фоне и светлее на тёмном."
+      section_shell_label: Оболочка
+      section_shell_help: "Ширина правой и левой колонок и максимальная ширина контента."
+      section_spacing_label: Отступы
+      section_spacing_help: "Боковые отступы контента, внутренние отступы правой и левой колонок и расстояние до плиток тегов."
+      section_radius_label: Скругления
+      section_radius_help: "Радиус карточек, окна контента и элементов управления."
+      section_shadow_label: Тени
+      section_shadow_help: "Насыщенность теней карточек и окна контента."
+      section_footer_label: Подвал
+      section_footer_help: "Ссылки в нижней полосе сайта. Порядок строк соответствует порядку ссылок."
+      section_hero_label: Шапка обсуждения
+      section_hero_help: "Оформление шапки страницы обсуждения."
+
+      accent_label: Акцентный цвет NewLife
+      accent_help: "Используется для кнопок, ссылок и акцентов темы. Системные цвета Flarum на странице «Внешний вид» отключены — палитра управляется здесь."
+
+      light_bg_label: Фон оболочки
+      light_bg_help: "Основной фон вокруг окна контента."
+      light_bg_deep_label: Глубокий фон
+      light_bg_deep_help: "Фон шапки, подвала и служебных поверхностей."
+      light_surface_label: Поверхность карточек
+      light_surface_help: "Фон карточек обсуждений, окна контента и меню."
+      light_surface2_label: Приподнятая поверхность
+      light_surface2_help: "Фон кнопок, тегов и вторичных элементов."
+      light_text_label: Основной текст
+      light_text_help: "Заголовки и обычный текст на светлом фоне."
+      light_muted_label: Вторичный текст
+      light_muted_help: "Подписи, статистика и неактивные элементы."
+      light_border_label: Границы
+      light_border_help: "Рамки карточек, кнопок и полей."
+
+      dark_bg_label: Фон оболочки
+      dark_bg_help: "Основной фон вокруг окна контента."
+      dark_bg_deep_label: Глубокий фон
+      dark_bg_deep_help: "Фон шапки, подвала и служебных поверхностей."
+      dark_surface_label: Поверхность карточек
+      dark_surface_help: "Фон карточек обсуждений, окна контента и меню."
+      dark_surface2_label: Приподнятая поверхность
+      dark_surface2_help: "Фон кнопок, тегов и вторичных элементов."
+      dark_text_label: Основной текст
+      dark_text_help: "Заголовки и обычный текст на тёмном фоне."
+      dark_muted_label: Вторичный текст
+      dark_muted_help: "Подписи, статистика и неактивные элементы."
+      dark_border_label: Границы
+      dark_border_help: "Рамки карточек, кнопок и полей."
+
+      hc_light_label: Вторичный текст на светлом
+      hc_light_help: "Цвет подписей и служебного текста в светлой контрастной теме. Должен быть заметно темнее обычного."
+      hc_dark_label: Вторичный текст на тёмном
+      hc_dark_help: "Цвет подписей и служебного текста в тёмной контрастной теме. Должен быть заметно светлее обычного."
+
+      sidebar_width_label: Ширина правой колонки
+      sidebar_width_help: "От 240 до 420 пикселей. По умолчанию 300px. Применяется после сохранения и обновления страницы форума."
+      left_sidebar_width_label: Ширина левой колонки
+      left_sidebar_width_help: "От 180 до 360 пикселей. По умолчанию 240px. Применяется после сохранения и обновления страницы форума."
+      content_padding_label: Боковые отступы контента
+      content_padding_help: "От 15 до 60 пикселей. По умолчанию 24px."
+      sidebar_padding_label: Внутренние отступы правой колонки
+      sidebar_padding_help: "От 8 до 32 пикселей. По умолчанию 16px."
+      left_sidebar_padding_label: Внутренние отступы левой колонки
+      left_sidebar_padding_help: "От 0 до 32 пикселей. По умолчанию 16px."
+      content_max_label: Максимальная ширина контента
+      content_max_help: "От 900 до 1600 пикселей. По умолчанию 1100px."
+      tag_gap_label: Отступ плиток тегов
+      tag_gap_help: "Сколько пикселей оставить между тулбаром и сеткой тегов. По умолчанию 20px."
+      radius_label: Радиус скругления
+      radius_help: "От 0 до 40 пикселей. Малые и большие элементы рассчитываются от этого значения."
+
+      shadow_label: Стиль теней
+      shadow_help: "Тени карточек и окна контента. «Без теней» делает интерфейс плоским."
+      shadow_none: Без теней
+      shadow_soft: Мягкие
+      shadow_strong: Выразительные
+
+      footer_copyright_label: Надпись в подвале
+      footer_copyright_help: "Текст в левой части подвала. Оставьте поле пустым, чтобы скрыть надпись."
+      footer_links_label: Ссылки в подвале
+      footer_links_help: "Добавляйте, изменяйте и удаляйте ссылки. Относительные адреса вроде /tags работают внутри форума, внешние открываются в новой вкладке."
+      footer_links_add: Добавить ссылку
+      footer_links_name_placeholder: Название
+      footer_links_url_placeholder: "/tags или https://example.com"
+      footer_links_remove: Удалить ссылку
+      footer_links_empty: "Ссылок пока нет — в подвале останется только надпись."
+      footer_links_default_discussions: Все темы
+      footer_links_default_tags: Теги
+      footer_scroll_buttons_label: Кнопки прокрутки
+      footer_scroll_buttons_help: "Показывать стрелки вверх и вниз после ссылок в подвале. Плавно прокручивают страницу к началу или концу."
+
+      hero_svg_enabled_label: Показывать SVG-украшение
+      hero_svg_enabled_help: "Декоративный SVG в шапке обсуждения. Не влияет на текст и ссылки."
+      hero_svg_label: SVG-украшение шапки обсуждения
+      hero_svg_help: "Вставьте SVG целиком. По умолчанию подставлено украшение NewLife; очистите поле или выключите переключатель выше, чтобы убрать его."
