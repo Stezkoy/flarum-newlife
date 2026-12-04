@@ -6,6 +6,7 @@ import Page from 'flarum/common/components/Page';
 import DiscussionHero from 'flarum/forum/components/DiscussionHero';
 import DiscussionPage from 'flarum/forum/components/DiscussionPage';
 import Footer from 'flarum/forum/components/Footer';
+import Tooltip from 'flarum/common/components/Tooltip';
 
 let currentDiscussionPage: any = null;
 let programmaticScrollUntil = 0;
@@ -627,6 +628,26 @@ function scrollContentToPost(index: number, instant = false): void {
 
 app.initializers.add('stezkoy-newlife-theme', () => {
   document.documentElement.classList.add('newlife');
+
+  // Hero badges use core Badge -> Tooltip, and the hero clips overflow so the
+  // tooltip disappears behind its top edge. Let tooltips created inside the
+  // hero live on <body>; core's Tooltip already supports a container option,
+  // Badge just does not pass one.
+  const tooltipProto = Tooltip.prototype as any;
+
+  if (!tooltipProto.__newlifeHeroContainer) {
+    const originalCreateTooltip = tooltipProto.createTooltip;
+
+    tooltipProto.createTooltip = function (this: any) {
+      if (!this.attrs.container && this.childDomNode?.closest?.('.DiscussionHero')) {
+        this.attrs.container = 'body';
+      }
+
+      return originalCreateTooltip.call(this);
+    };
+
+    tooltipProto.__newlifeHeroContainer = true;
+  }
 
   // Keep a reference to the discussion page so the internal scroll can drive
   // its positionChanged() logic (URL + read marker).
