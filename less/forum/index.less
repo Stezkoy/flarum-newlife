@@ -334,12 +334,22 @@
 .DiscussionListItem-main {
   display: block;
   min-width: 0;
+  // The views extension adds a 73px reserve here; NewLife positions its own
+  // view/reply pills, so the text column can use the full card width.
+  margin-inline-end: 0;
   flex: 1;
   color: inherit;
 }
 
 .DiscussionListItem-main:hover {
   text-decoration: none;
+}
+
+// Some discussion-sidebar/views extensions reserve a wide right margin on the
+// card link. NewLife positions its reply/view pills itself, so keep the text
+// column flush and let it use the whole card width.
+.App .DiscussionListItem .DiscussionListItem-main {
+  margin-inline-end: 0;
 }
 
 .DiscussionListItem-main:hover .DiscussionListItem-title {

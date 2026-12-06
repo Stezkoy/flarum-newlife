@@ -460,6 +460,16 @@ html.ChatComposerFront:has(#composer .Composer.fullScreen) {
   background-repeat: no-repeat;
 }
 
+// The management dropdown lives inside the profile hero. Without this the
+// hero's overflow clip cuts the menu off as soon as it leaves the cover.
+.UserPage .UserCard {
+  overflow: visible;
+}
+
+.UserPage .UserCard .darkenBackground {
+  border-radius: inherit;
+}
+
 // ── User profile ────────────────────────────────────────────────────────────
 // On phones the profile navigation moves into the header dropdown. The nav
 // itself only leaves an empty white frame behind; neutralise the frame while
